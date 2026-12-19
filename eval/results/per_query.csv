@@ -1,0 +1,687 @@
+id,type,config,hit1,hit3,hit5,hit10,recall5,mrr10,ndcg10,first_hit_rank,top1_doc,docs,ms
+1,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | se/design-patterns.md | java/collections.md | os/schedule.md | web/css-layout.md | os/io-fs.md | db/mvcc-lock.md,20.78
+1,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | se/design-patterns.md | net/tcp-handshake.md | db/transaction-acid.md | ai/llm-prompt.md | ai/rag-embedding.md,1.35
+1,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | se/design-patterns.md | java/collections.md | os/schedule.md | net/tcp-handshake.md | web/css-layout.md,22.14
+1,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | se/design-patterns.md | os/schedule.md | net/tcp-handshake.md | web/css-layout.md | db/transaction-acid.md,2630.48
+1,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | se/design-patterns.md | os/schedule.md | net/tcp-handshake.md | web/css-layout.md | ai/llm-prompt.md,2668.27
+1,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | se/design-patterns.md | java/collections.md | os/schedule.md | net/tcp-handshake.md | web/css-layout.md,22.14
+1,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/normalization.md,db/normalization.md | db/transaction-acid.md,2668.27
+2,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ai/rag-embedding.md | java/concurrency.md | java/springboot-jpa.md | java/collections.md | ds/graph.md | web/vue-communication.md,14.7
+2,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | java/springboot-jpa.md | net/tcp-handshake.md | os/sync.md | java/collections.md | db/er-model.md | java/spring-ioc-aop.md | se/testing.md,1.26
+2,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ai/rag-embedding.md | java/springboot-jpa.md | net/tcp-handshake.md | java/concurrency.md | os/sync.md | java/collections.md,15.97
+2,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/er-model.md | os/sync.md | java/springboot-jpa.md | ai/rag-embedding.md | ds/graph.md | java/collections.md,3574.45
+2,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/er-model.md | os/sync.md | db/transaction-acid.md | ds/linear.md | java/springboot-jpa.md | ai/rag-embedding.md | db/log-recovery.md,3623.3
+2,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ai/rag-embedding.md | java/springboot-jpa.md | net/tcp-handshake.md | java/concurrency.md | os/sync.md | java/collections.md,15.97
+2,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/er-model.md | db/transaction-acid.md | db/log-recovery.md,3623.3
+3,standard,dense,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,java/jvm-memory.md,java/jvm-memory.md | ai/rag-embedding.md | ai/transformer.md | java/collections.md | net/http-https.md | web/event-loop.md | java/gc.md | java/springboot-jpa.md,16.03
+3,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | java/concurrency.md | web/css-layout.md | java/springboot-jpa.md | web/event-loop.md,1.25
+3,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | java/jvm-memory.md | ai/rag-embedding.md | java/concurrency.md | ai/transformer.md,17.29
+3,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | ai/rag-embedding.md | ai/transformer.md | web/event-loop.md | java/concurrency.md | java/jvm-memory.md,2984.1
+3,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | web/event-loop.md | ai/rag-embedding.md | ai/transformer.md,3045.96
+3,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | java/jvm-memory.md | ai/rag-embedding.md | java/concurrency.md | ai/transformer.md,17.29
+3,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md,3045.96
+4,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | java/spring-ioc-aop.md | db/mvcc-lock.md | java/springboot-jpa.md | web/vue-communication.md,12.56
+4,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | ds/tree.md | ds/sort.md | db/mvcc-lock.md,1.29
+4,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | db/mvcc-lock.md | ds/tree.md | ds/sort.md | java/spring-ioc-aop.md,13.86
+4,standard,hybrid_rerank,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/transaction-acid.md,db/transaction-acid.md | db/log-recovery.md | db/mvcc-lock.md | ds/sort.md | ds/tree.md | java/spring-ioc-aop.md,1885.48
+4,standard,advanced,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/transaction-acid.md,db/transaction-acid.md | db/log-recovery.md | db/mvcc-lock.md | ds/sort.md | ds/tree.md | web/js-scope.md,1936.48
+4,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | db/mvcc-lock.md | ds/tree.md | ds/sort.md | java/spring-ioc-aop.md,13.86
+4,standard,advanced_filter,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/transaction-acid.md,db/transaction-acid.md | db/log-recovery.md | db/mvcc-lock.md,1936.48
+5,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | web/event-loop.md | se/process-model.md | java/concurrency.md | java/spring-ioc-aop.md,14.47
+5,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | net/tcp-handshake.md | ai/rag-embedding.md | se/process-model.md | web/vue-communication.md,1.3
+5,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | se/process-model.md | net/tcp-handshake.md | web/event-loop.md | ai/rag-embedding.md,15.77
+5,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | ai/rag-embedding.md | se/process-model.md | web/event-loop.md | net/tcp-handshake.md,2263.35
+5,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | ai/rag-embedding.md | db/mvcc-lock.md | ds/sort.md | se/process-model.md,2319.81
+5,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | se/process-model.md | net/tcp-handshake.md | web/event-loop.md | ai/rag-embedding.md,15.77
+5,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | db/mvcc-lock.md | db/sql-join.md,2319.81
+6,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | net/tcp-handshake.md | java/springboot-jpa.md | java/collections.md | se/uml.md | db/sql-join.md | os/io-fs.md,14.35
+6,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | se/design-patterns.md | db/normalization.md | java/spring-ioc-aop.md,1.32
+6,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | net/tcp-handshake.md | se/design-patterns.md | db/normalization.md | java/springboot-jpa.md | java/collections.md,15.67
+6,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | se/design-patterns.md | net/tcp-handshake.md | db/normalization.md | java/springboot-jpa.md,2725.21
+6,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | se/design-patterns.md | net/tcp-handshake.md | db/normalization.md | os/io-fs.md | java/springboot-jpa.md,2770.37
+6,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | net/tcp-handshake.md | se/design-patterns.md | db/normalization.md | java/springboot-jpa.md | java/collections.md,15.67
+6,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/er-model.md,db/er-model.md | db/normalization.md | db/sql-join.md,2770.37
+7,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | java/collections.md | ds/hash-string.md | java/springboot-jpa.md | co/cache.md | web/event-loop.md | java/spring-ioc-aop.md,19.94
+7,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | os/sync.md | java/springboot-jpa.md | ds/tree.md | db/index-btree.md | ds/graph.md | db/transaction-acid.md,1.3
+7,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | java/springboot-jpa.md | java/collections.md | ds/hash-string.md | os/sync.md | ds/tree.md,21.24
+7,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | db/index-btree.md | os/sync.md | web/event-loop.md | ds/hash-string.md | co/cache.md | java/springboot-jpa.md,3136.87
+7,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | db/index-btree.md | db/transaction-acid.md | ds/linear.md | os/sync.md | ds/graph.md | web/event-loop.md,3168.53
+7,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | java/springboot-jpa.md | java/collections.md | ds/hash-string.md | os/sync.md | ds/tree.md,21.24
+7,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/sql-join.md,db/sql-join.md | db/index-btree.md | db/transaction-acid.md,3168.53
+8,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | ds/graph.md | db/index-btree.md | db/sql-join.md | se/uml.md | java/collections.md | ds/hash-string.md,11.65
+8,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | net/layers.md | ds/graph.md | ds/sort.md | db/index-btree.md | java/collections.md | se/uml.md | ai/neural-nn.md,3.7
+8,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | ds/graph.md | se/uml.md | java/collections.md | net/layers.md | db/index-btree.md | ds/sort.md,15.35
+8,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | ds/sort.md | db/index-btree.md | net/layers.md | java/collections.md | ds/graph.md,2756.08
+8,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | ds/sort.md | db/index-btree.md | net/layers.md | se/process-model.md | java/collections.md | ds/hash-string.md,2781.59
+8,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | ds/graph.md | se/uml.md | java/collections.md | net/layers.md | db/index-btree.md | ds/sort.md,15.35
+8,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/linear.md,ds/linear.md | ds/sort.md | ds/hash-string.md | ds/graph.md,2781.59
+9,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | java/collections.md | ds/hash-string.md | db/index-btree.md | web/vue-fundamentals.md | db/transaction-acid.md | ai/ml-basics.md | ds/graph.md,15.08
+9,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | java/collections.md | ds/hash-string.md | db/transaction-acid.md | db/sql-join.md | db/log-recovery.md | net/tcp-handshake.md | ds/sort.md,3.15
+9,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | java/collections.md | ds/hash-string.md | db/transaction-acid.md | db/index-btree.md | db/sql-join.md | web/vue-fundamentals.md,18.23
+9,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | java/collections.md | ds/hash-string.md | db/index-btree.md | db/transaction-acid.md | db/sql-join.md | web/vue-fundamentals.md,2277.18
+9,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | java/collections.md | ds/hash-string.md | db/index-btree.md | ds/sort.md | se/design-patterns.md | db/transaction-acid.md,2310.57
+9,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | java/collections.md | ds/hash-string.md | db/transaction-acid.md | db/index-btree.md | db/sql-join.md | web/vue-fundamentals.md,18.23
+9,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | ds/hash-string.md | ds/sort.md,2310.57
+10,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | java/collections.md | net/http-https.md | java/spring-ioc-aop.md | se/uml.md | java/springboot-jpa.md,20.38
+10,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | net/tcp-handshake.md | db/log-recovery.md | se/uml.md | web/css-layout.md | os/deadlock.md | co/asm-8086.md | ds/tree.md | db/normalization.md,1.38
+10,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | java/collections.md | net/tcp-handshake.md | db/log-recovery.md | net/http-https.md | java/spring-ioc-aop.md | se/uml.md | web/css-layout.md,21.76
+10,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | co/asm-8086.md | os/deadlock.md | se/uml.md | db/log-recovery.md | web/css-layout.md | java/spring-ioc-aop.md | net/http-https.md,4194.59
+10,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | se/process-model.md | java/gc.md | co/asm-8086.md | os/deadlock.md | net/layers.md,4256.56
+10,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | java/collections.md | net/tcp-handshake.md | db/log-recovery.md | net/http-https.md | java/spring-ioc-aop.md | se/uml.md | web/css-layout.md,21.76
+10,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | ds/tree.md | ds/hash-string.md,4256.56
+11,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | os/schedule.md | web/event-loop.md | ds/graph.md | ai/rag-embedding.md,15.67
+11,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | web/vue-communication.md | java/gc.md | ds/hash-string.md | ds/tree.md | db/index-btree.md,2.38
+11,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | os/schedule.md | web/vue-communication.md | java/gc.md,18.06
+11,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | os/schedule.md | web/vue-communication.md | ds/hash-string.md | web/event-loop.md,2163.92
+11,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | ai/rag-embedding.md | os/schedule.md | web/vue-communication.md | ds/hash-string.md,2218.1
+11,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | os/schedule.md | web/vue-communication.md | java/gc.md,18.06
+11,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | ds/hash-string.md | ds/tree.md,2218.1
+12,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/linear.md | java/collections.md | os/io-fs.md | ai/rag-embedding.md | co/cpu-instruction.md | co/asm-8086.md,18.58
+12,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | net/tcp-handshake.md | db/log-recovery.md | java/collections.md | se/uml.md | ds/linear.md | ds/tree.md | net/ip-subnet.md | os/memory.md,1.9
+12,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/linear.md | java/collections.md | net/tcp-handshake.md | db/log-recovery.md | os/io-fs.md | ai/rag-embedding.md | se/uml.md,20.48
+12,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/tree.md | ds/linear.md | ai/rag-embedding.md | java/collections.md | net/tcp-handshake.md | os/io-fs.md | co/cpu-instruction.md,3472.89
+12,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/tree.md | ds/linear.md | db/mvcc-lock.md | ai/rag-embedding.md | web/vue-fundamentals.md | java/collections.md | net/tcp-handshake.md,3504.88
+12,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/linear.md | java/collections.md | net/tcp-handshake.md | db/log-recovery.md | os/io-fs.md | ai/rag-embedding.md | se/uml.md,20.48
+12,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/tree.md | ds/linear.md,3504.88
+13,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | os/sync.md | java/collections.md | ai/transformer.md | web/vue-fundamentals.md,6.94
+13,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | java/spring-ioc-aop.md | net/http-https.md | java/springboot-jpa.md | ds/hash-string.md | java/gc.md | ai/llm-prompt.md,1.27
+13,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | java/spring-ioc-aop.md | os/sync.md | java/collections.md | java/springboot-jpa.md,8.21
+13,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | os/sync.md | java/collections.md | java/spring-ioc-aop.md | java/springboot-jpa.md,2480.39
+13,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/http-https.md | java/gc.md | net/layers.md,2532.75
+13,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | java/spring-ioc-aop.md | os/sync.md | java/collections.md | java/springboot-jpa.md,8.21
+13,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/http-https.md | net/layers.md,2532.75
+14,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | os/process-thread.md | db/log-recovery.md | java/concurrency.md | ai/rag-embedding.md | net/dns-arp.md,6.08
+14,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | se/uml.md | net/http-https.md | db/log-recovery.md | os/process-thread.md | web/js-scope.md | java/concurrency.md,1.67
+14,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | os/process-thread.md | java/concurrency.md | se/uml.md | db/log-recovery.md,7.75
+14,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | ai/rag-embedding.md | db/log-recovery.md | os/process-thread.md | se/uml.md | net/http-https.md,2018.44
+14,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | ai/rag-embedding.md | db/log-recovery.md | os/process-thread.md | se/uml.md | net/http-https.md,2046.46
+14,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | os/process-thread.md | java/concurrency.md | se/uml.md | db/log-recovery.md,7.75
+14,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | net/dns-arp.md,2046.46
+15,standard,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/log-recovery.md,db/log-recovery.md | net/tcp-reliability.md | net/tcp-handshake.md | java/springboot-jpa.md | ai/rag-embedding.md | db/sql-join.md,11.55
+15,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | java/jvm-memory.md,2.75
+15,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | java/springboot-jpa.md,14.31
+15,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | ai/rag-embedding.md,2670.86
+15,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | net/layers.md,2732.35
+15,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | java/springboot-jpa.md,14.31
+15,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | net/layers.md | net/http-https.md,2732.35
+16,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | os/sync.md | web/vue-fundamentals.md | java/collections.md | java/springboot-jpa.md | db/transaction-acid.md,7.92
+16,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | ai/transformer.md | java/collections.md | web/js-scope.md | db/log-recovery.md | web/vue-fundamentals.md | net/layers.md,2.67
+16,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | web/vue-fundamentals.md | net/tcp-handshake.md | os/sync.md | ai/transformer.md | java/collections.md,10.6
+16,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | web/js-scope.md | os/sync.md | java/collections.md | web/vue-fundamentals.md,3111.15
+16,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | net/layers.md | os/sync.md | web/js-scope.md,3159.31
+16,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | web/vue-fundamentals.md | net/tcp-handshake.md | os/sync.md | ai/transformer.md | java/collections.md,10.6
+16,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | net/layers.md | net/dns-arp.md,3159.31
+17,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | java/spring-ioc-aop.md | db/mvcc-lock.md | ai/transformer.md | java/collections.md | java/springboot-jpa.md,9.91
+17,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | ds/tree.md | net/layers.md | net/tcp-handshake.md | co/cpu-instruction.md | os/deadlock.md | se/uml.md | os/schedule.md,1.85
+17,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | ds/tree.md | net/layers.md | java/spring-ioc-aop.md | co/cpu-instruction.md | db/mvcc-lock.md,11.77
+17,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | net/layers.md | db/mvcc-lock.md | os/deadlock.md | java/spring-ioc-aop.md | ds/tree.md,3197.71
+17,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | net/layers.md | os/process-thread.md | os/sync.md,3247.42
+17,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | ds/tree.md | net/layers.md | java/spring-ioc-aop.md | co/cpu-instruction.md | db/mvcc-lock.md,11.77
+17,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/tcp-handshake.md | net/layers.md,3247.42
+18,standard,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | net/tcp-reliability.md | co/cache.md | db/sql-join.md | java/springboot-jpa.md | db/index-btree.md,13.24
+18,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/dns-arp.md,net/dns-arp.md | java/springboot-jpa.md | net/ip-subnet.md | db/sql-join.md | db/index-btree.md,2.03
+18,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/dns-arp.md,net/dns-arp.md | java/springboot-jpa.md | db/sql-join.md | net/ip-subnet.md | net/tcp-reliability.md | co/cache.md,15.27
+18,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/dns-arp.md,net/dns-arp.md | db/index-btree.md | net/ip-subnet.md | db/sql-join.md | co/cache.md,2639.53
+18,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/dns-arp.md,net/dns-arp.md | db/index-btree.md | net/ip-subnet.md | net/layers.md,2702.27
+18,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/dns-arp.md,net/dns-arp.md | java/springboot-jpa.md | db/sql-join.md | net/ip-subnet.md | net/tcp-reliability.md | co/cache.md,15.27
+18,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/dns-arp.md,net/dns-arp.md | net/ip-subnet.md | net/layers.md | net/tcp-reliability.md,2702.27
+19,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | net/http-https.md | co/asm-8086.md,14.48
+19,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | co/asm-8086.md | net/tcp-reliability.md | co/cpu-instruction.md,1.8
+19,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | co/asm-8086.md | net/http-https.md,16.28
+19,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | net/http-https.md | co/asm-8086.md,1677.98
+19,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | net/http-https.md | co/asm-8086.md,1732.54
+19,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | co/asm-8086.md | net/http-https.md,16.28
+19,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/ip-subnet.md,net/ip-subnet.md | net/dns-arp.md | net/http-https.md,1732.54
+20,standard,dense,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,java/collections.md,java/collections.md | ai/llm-prompt.md | net/layers.md | web/vue-communication.md | java/spring-ioc-aop.md | net/http-https.md | se/uml.md | se/process-model.md,6.11
+20,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/layers.md,net/layers.md | net/http-https.md | db/index-btree.md | net/tcp-handshake.md | ai/llm-prompt.md | web/css-layout.md,1.88
+20,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/layers.md,net/layers.md | ai/llm-prompt.md | java/collections.md | net/http-https.md | db/index-btree.md | web/vue-communication.md | java/spring-ioc-aop.md,7.99
+20,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/layers.md,net/layers.md | net/http-https.md | db/index-btree.md | ai/llm-prompt.md | web/vue-communication.md,3628.66
+20,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/layers.md,net/layers.md | net/tcp-reliability.md | net/http-https.md | net/tcp-handshake.md | db/index-btree.md,3687.18
+20,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/layers.md,net/layers.md | ai/llm-prompt.md | java/collections.md | net/http-https.md | db/index-btree.md | web/vue-communication.md | java/spring-ioc-aop.md,7.99
+20,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/layers.md,net/layers.md | net/tcp-reliability.md | net/http-https.md | net/tcp-handshake.md,3687.18
+21,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | java/jvm-memory.md | os/sync.md | os/io-fs.md,13.84
+21,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/deadlock.md | os/sync.md | os/schedule.md | ds/graph.md | java/jvm-memory.md,1.4
+21,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | java/jvm-memory.md | os/deadlock.md | os/sync.md,15.25
+21,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | os/deadlock.md | os/sync.md,2309.11
+21,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | os/deadlock.md | os/sync.md,2371.9
+21,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | java/jvm-memory.md | os/deadlock.md | os/sync.md,15.25
+21,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | os/deadlock.md | os/sync.md,2371.9
+22,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | net/tcp-reliability.md | ds/linear.md | ai/rag-embedding.md | net/tcp-handshake.md | ai/neural-nn.md | web/event-loop.md | java/concurrency.md,12.13
+22,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | java/jvm-memory.md | net/tcp-handshake.md | db/index-btree.md | co/cpu-instruction.md,2.81
+22,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | net/tcp-handshake.md | net/tcp-reliability.md | ds/linear.md | ai/rag-embedding.md | java/jvm-memory.md,14.93
+22,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | ds/linear.md | ai/rag-embedding.md | net/tcp-handshake.md | db/index-btree.md | ai/neural-nn.md,2877.26
+22,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | ds/linear.md | java/concurrency.md | ai/rag-embedding.md | db/er-model.md | co/cache.md | net/tcp-handshake.md,2906.08
+22,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | net/tcp-handshake.md | net/tcp-reliability.md | ds/linear.md | ai/rag-embedding.md | java/jvm-memory.md,14.93
+22,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/schedule.md,os/schedule.md | os/io-fs.md | os/process-thread.md,2906.08
+23,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md | net/tcp-handshake.md | java/springboot-jpa.md | java/concurrency.md | web/vue-fundamentals.md | java/collections.md | ai/rag-embedding.md | java/spring-ioc-aop.md,13.44
+23,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md | ai/ml-basics.md | net/tcp-handshake.md | ai/transformer.md | web/js-scope.md | java/collections.md | db/log-recovery.md,1.4
+23,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md | java/collections.md | net/tcp-handshake.md | ai/ml-basics.md | java/springboot-jpa.md | java/concurrency.md | ai/transformer.md | web/vue-fundamentals.md,14.84
+23,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md | ai/ml-basics.md | net/tcp-handshake.md | ai/transformer.md | ai/rag-embedding.md | java/concurrency.md | web/vue-fundamentals.md,2754.88
+23,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md | ai/ml-basics.md | net/tcp-handshake.md | net/dns-arp.md | ai/transformer.md | ai/rag-embedding.md | db/sql-join.md,2796.15
+23,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md | java/collections.md | net/tcp-handshake.md | ai/ml-basics.md | java/springboot-jpa.md | java/concurrency.md | ai/transformer.md | web/vue-fundamentals.md,14.84
+23,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/sync.md,os/sync.md,2796.15
+24,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/io-fs.md | ds/sort.md | co/cache.md | os/schedule.md,7.27
+24,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | se/uml.md | net/http-https.md | db/log-recovery.md | se/design-patterns.md | os/io-fs.md | os/process-thread.md | db/mvcc-lock.md | ds/graph.md,1.59
+24,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/io-fs.md | se/uml.md | net/http-https.md | db/log-recovery.md | ds/sort.md | se/design-patterns.md | co/cache.md,8.86
+24,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | se/design-patterns.md | ds/sort.md | os/io-fs.md | os/schedule.md | db/mvcc-lock.md,2359.11
+24,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | se/design-patterns.md | os/schedule.md | ds/sort.md | os/io-fs.md,2393.36
+24,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/io-fs.md | se/uml.md | net/http-https.md | db/log-recovery.md | ds/sort.md | se/design-patterns.md | co/cache.md,8.86
+24,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | os/schedule.md | os/io-fs.md,2393.36
+25,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | java/springboot-jpa.md | co/cache.md | web/vue-fundamentals.md | net/dns-arp.md | db/log-recovery.md | web/vue-communication.md,6.05
+25,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | net/tcp-handshake.md | ai/neural-nn.md | web/js-scope.md | ds/graph.md | java/collections.md | co/cache.md | web/css-layout.md | db/log-recovery.md,2.26
+25,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | java/springboot-jpa.md | net/tcp-handshake.md | ai/neural-nn.md | web/js-scope.md | ds/graph.md | web/vue-fundamentals.md,8.31
+25,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | net/tcp-handshake.md | net/dns-arp.md | web/js-scope.md | ai/neural-nn.md | java/springboot-jpa.md | ds/graph.md,3212.76
+25,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | ds/linear.md | db/log-recovery.md | co/cache.md | net/http-https.md | web/event-loop.md | net/tcp-handshake.md,3265.0
+25,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | java/springboot-jpa.md | net/tcp-handshake.md | ai/neural-nn.md | web/js-scope.md | ds/graph.md | web/vue-fundamentals.md,8.31
+25,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md,3265.0
+26,standard,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,os/schedule.md,os/schedule.md | os/memory.md | co/cache.md | java/jvm-memory.md | ds/sort.md,8.01
+26,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | se/process-model.md | co/cache.md | java/springboot-jpa.md | db/transaction-acid.md | java/gc.md | os/io-fs.md,2.37
+26,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | os/schedule.md | se/process-model.md | java/springboot-jpa.md,10.38
+26,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | os/schedule.md | co/cache.md | db/transaction-acid.md | se/process-model.md,2385.67
+26,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | os/schedule.md | co/cache.md | co/cpu-instruction.md | os/io-fs.md | java/gc.md,2415.51
+26,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | os/schedule.md | se/process-model.md | java/springboot-jpa.md,10.38
+26,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | os/schedule.md | os/io-fs.md,2415.51
+27,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | web/vue-fundamentals.md | db/sql-join.md | java/collections.md | ds/graph.md | net/http-https.md,10.38
+27,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | net/http-https.md | db/sql-join.md | web/vue-fundamentals.md | os/process-thread.md | db/mvcc-lock.md | java/gc.md | db/transaction-acid.md,1.28
+27,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | web/vue-fundamentals.md | db/sql-join.md | net/http-https.md | java/collections.md | ds/graph.md | os/process-thread.md | db/mvcc-lock.md,11.67
+27,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | os/process-thread.md | ds/graph.md | net/http-https.md | db/mvcc-lock.md | web/vue-fundamentals.md | db/sql-join.md,2709.63
+27,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | se/design-patterns.md | os/process-thread.md | ds/graph.md | net/http-https.md | db/transaction-acid.md | db/mvcc-lock.md | net/tcp-handshake.md,2767.18
+27,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | web/vue-fundamentals.md | db/sql-join.md | net/http-https.md | java/collections.md | ds/graph.md | os/process-thread.md | db/mvcc-lock.md,11.67
+27,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | os/process-thread.md,2767.18
+28,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/tree.md | ds/hash-string.md | ds/linear.md | db/sql-join.md | db/index-btree.md,8.93
+28,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | ds/tree.md | se/uml.md | ds/linear.md,1.24
+28,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | ds/tree.md | ds/linear.md | db/sql-join.md,10.17
+28,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | ds/tree.md | ds/linear.md | db/index-btree.md,2153.5
+28,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | ds/tree.md | ds/linear.md | db/index-btree.md,2203.88
+28,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | ds/tree.md | ds/linear.md | db/sql-join.md,10.18
+28,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md,2203.88
+29,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/jvm-memory.md | java/collections.md | co/cache.md | net/http-https.md,7.07
+29,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/jvm-memory.md | db/sql-join.md | ai/neural-nn.md | web/vue-fundamentals.md | db/log-recovery.md | net/tcp-handshake.md,1.3
+29,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/jvm-memory.md | db/sql-join.md | ai/neural-nn.md | java/collections.md | co/cache.md,8.37
+29,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/collections.md | java/jvm-memory.md | co/cache.md | ai/neural-nn.md,2199.07
+29,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/collections.md | java/jvm-memory.md | co/cache.md | ai/neural-nn.md,2230.29
+29,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/jvm-memory.md | db/sql-join.md | ai/neural-nn.md | java/collections.md | co/cache.md,8.37
+29,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/collections.md | java/jvm-memory.md,2230.29
+30,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | db/mvcc-lock.md | os/deadlock.md | java/collections.md,6.03
+30,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | os/process-thread.md | net/dns-arp.md | se/process-model.md | java/collections.md | net/layers.md,1.28
+30,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/collections.md | db/mvcc-lock.md | os/process-thread.md | net/dns-arp.md | os/deadlock.md,7.31
+30,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | db/mvcc-lock.md | java/collections.md | os/deadlock.md | net/dns-arp.md,2733.55
+30,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | db/mvcc-lock.md | se/design-patterns.md | java/collections.md | os/deadlock.md,2788.05
+30,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/collections.md | db/mvcc-lock.md | os/process-thread.md | net/dns-arp.md | os/deadlock.md,7.31
+30,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/collections.md,2788.05
+31,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/collections.md | web/event-loop.md | ds/linear.md | os/process-thread.md | co/cpu-instruction.md | os/io-fs.md | java/jvm-memory.md,14.0
+31,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | web/event-loop.md | ai/transformer.md | java/springboot-jpa.md | db/transaction-acid.md | java/jvm-memory.md | ai/llm-prompt.md,2.76
+31,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | web/event-loop.md | java/jvm-memory.md | java/collections.md | ai/transformer.md | ds/linear.md | java/springboot-jpa.md,16.76
+31,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | db/transaction-acid.md | os/process-thread.md | web/event-loop.md | co/cpu-instruction.md | ds/linear.md | ai/transformer.md,2838.92
+31,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | os/process-thread.md | ds/linear.md | db/transaction-acid.md | web/event-loop.md | co/cpu-instruction.md | ai/llm-prompt.md,2900.62
+31,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | web/event-loop.md | java/jvm-memory.md | java/collections.md | ai/transformer.md | ds/linear.md | java/springboot-jpa.md,16.76
+31,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/jvm-memory.md | java/springboot-jpa.md | java/collections.md,2900.62
+32,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | db/normalization.md | web/event-loop.md | net/tcp-reliability.md | java/collections.md | java/springboot-jpa.md,8.46
+32,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | ai/transformer.md | se/design-patterns.md,1.27
+32,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | db/normalization.md | web/event-loop.md | ai/transformer.md,9.74
+32,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | db/normalization.md | web/event-loop.md,2485.08
+32,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | se/design-patterns.md | java/springboot-jpa.md | db/normalization.md,2529.55
+32,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | db/normalization.md | web/event-loop.md | ai/transformer.md,9.74
+32,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md,2529.55
+33,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | web/js-scope.md | web/vue-fundamentals.md | ai/transformer.md,9.0
+33,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | web/js-scope.md | java/springboot-jpa.md | java/jvm-memory.md | net/tcp-handshake.md | co/asm-8086.md | se/design-patterns.md | os/sync.md,2.2
+33,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | web/js-scope.md | java/jvm-memory.md | net/tcp-handshake.md | web/vue-fundamentals.md | co/asm-8086.md,11.2
+33,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | web/js-scope.md | net/tcp-handshake.md | web/vue-fundamentals.md | java/jvm-memory.md,2749.73
+33,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | web/event-loop.md | se/design-patterns.md | se/testing.md | web/js-scope.md | os/sync.md | net/tcp-handshake.md,2788.64
+33,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | web/js-scope.md | java/jvm-memory.md | net/tcp-handshake.md | web/vue-fundamentals.md | co/asm-8086.md,11.2
+33,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/springboot-jpa.md | java/jvm-memory.md,2788.64
+34,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | ai/rag-embedding.md | net/dns-arp.md | os/sync.md | db/sql-join.md | db/index-btree.md | os/memory.md,8.05
+34,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | ai/rag-embedding.md | java/collections.md | os/sync.md | ai/transformer.md,1.73
+34,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | ai/rag-embedding.md | net/dns-arp.md | os/sync.md | db/sql-join.md,9.78
+34,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | db/index-btree.md | os/sync.md | db/sql-join.md | ai/rag-embedding.md | net/dns-arp.md,3310.74
+34,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | db/index-btree.md | os/sync.md | db/sql-join.md | ai/transformer.md | ai/rag-embedding.md,3362.19
+34,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | ai/rag-embedding.md | net/dns-arp.md | os/sync.md | db/sql-join.md,9.78
+34,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/springboot-jpa.md,java/springboot-jpa.md | java/collections.md,3362.19
+35,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | web/vue-communication.md | java/springboot-jpa.md | ai/transformer.md | java/collections.md | ds/graph.md,9.26
+35,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | java/springboot-jpa.md | java/collections.md | os/sync.md | ai/transformer.md,2.37
+35,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | java/springboot-jpa.md | java/collections.md | web/vue-communication.md | ai/transformer.md | os/sync.md,11.64
+35,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | os/sync.md | java/collections.md | web/vue-communication.md | ai/transformer.md | java/springboot-jpa.md,2600.0
+35,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | os/sync.md | ai/rag-embedding.md | os/memory.md | java/collections.md | ai/llm-prompt.md,2651.15
+35,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | java/springboot-jpa.md | java/collections.md | web/vue-communication.md | ai/transformer.md | os/sync.md,11.64
+35,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | web/vue-communication.md,2651.15
+36,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/memory.md | java/springboot-jpa.md | java/collections.md | java/jvm-memory.md,8.17
+36,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | net/tcp-handshake.md | os/memory.md | db/log-recovery.md | se/uml.md | java/concurrency.md | os/process-thread.md | java/jvm-memory.md,2.2
+36,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/memory.md | net/tcp-handshake.md | java/springboot-jpa.md | db/log-recovery.md | java/collections.md,10.37
+36,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | java/concurrency.md | os/memory.md | net/tcp-handshake.md | java/springboot-jpa.md | java/collections.md,2846.64
+36,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/process-thread.md | java/concurrency.md | os/memory.md | java/jvm-memory.md | net/tcp-handshake.md,2897.34
+36,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/memory.md | net/tcp-handshake.md | java/springboot-jpa.md | db/log-recovery.md | java/collections.md,10.37
+36,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md,2897.34
+37,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | java/spring-ioc-aop.md | os/process-thread.md | ds/linear.md | os/io-fs.md | java/collections.md | se/uml.md,12.3
+37,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | java/concurrency.md | ds/linear.md | ai/neural-nn.md | ai/llm-prompt.md,3.73
+37,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | java/concurrency.md | java/spring-ioc-aop.md | ds/linear.md | os/process-thread.md | ai/neural-nn.md,16.03
+37,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | ds/linear.md | java/concurrency.md | ai/neural-nn.md | os/process-thread.md,2241.54
+37,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | ds/linear.md | java/concurrency.md | ai/neural-nn.md | os/process-thread.md,2313.74
+37,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | java/concurrency.md | java/spring-ioc-aop.md | ds/linear.md | os/process-thread.md | ai/neural-nn.md,16.03
+37,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md,2313.74
+38,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | net/http-https.md | net/tcp-handshake.md | os/schedule.md | db/sql-join.md,16.16
+38,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | db/log-recovery.md | web/vue-communication.md | os/schedule.md | net/layers.md | net/tcp-handshake.md,1.29
+38,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | os/schedule.md | db/log-recovery.md | net/http-https.md | net/layers.md | net/tcp-handshake.md,17.45
+38,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | net/tcp-handshake.md | os/schedule.md | net/layers.md,2447.14
+38,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | web/js-scope.md,2503.48
+38,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | os/schedule.md | db/log-recovery.md | net/http-https.md | net/layers.md | net/tcp-handshake.md,17.45
+38,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | web/js-scope.md,2503.48
+39,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/event-loop.md | net/tcp-reliability.md | java/springboot-jpa.md | os/memory.md | net/layers.md | web/css-layout.md | os/schedule.md,13.19
+39,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | se/process-model.md | net/tcp-reliability.md,2.46
+39,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | web/event-loop.md | net/tcp-reliability.md | java/springboot-jpa.md | os/memory.md,15.65
+39,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | net/tcp-reliability.md | se/process-model.md | os/memory.md | web/event-loop.md,3101.18
+39,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | net/tcp-reliability.md | se/process-model.md | os/memory.md,3134.81
+39,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | web/event-loop.md | net/tcp-reliability.md | java/springboot-jpa.md | os/memory.md,15.65
+39,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | web/event-loop.md,3134.81
+40,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | java/concurrency.md | web/js-scope.md | web/css-layout.md | java/springboot-jpa.md | web/event-loop.md | java/spring-ioc-aop.md | ai/llm-prompt.md,14.56
+40,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | net/layers.md | db/index-btree.md | ds/sort.md | ai/neural-nn.md | web/css-layout.md | db/transaction-acid.md | ai/transformer.md | ds/hash-string.md,1.27
+40,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/css-layout.md | java/concurrency.md | net/layers.md | web/js-scope.md | db/index-btree.md | ds/sort.md | java/springboot-jpa.md | ai/neural-nn.md,15.83
+40,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | db/index-btree.md | net/layers.md | db/transaction-acid.md | ai/neural-nn.md | ds/sort.md | web/event-loop.md | web/js-scope.md | java/springboot-jpa.md,2751.08
+40,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | db/index-btree.md | net/layers.md | se/process-model.md | db/transaction-acid.md | ai/neural-nn.md | ds/sort.md | web/event-loop.md | web/css-layout.md,2778.23
+40,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/css-layout.md | java/concurrency.md | net/layers.md | web/js-scope.md | db/index-btree.md | ds/sort.md | java/springboot-jpa.md | ai/neural-nn.md,15.83
+40,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/event-loop.md | web/css-layout.md | web/js-scope.md,2778.23
+41,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | ai/llm-prompt.md | net/http-https.md | ai/transformer.md | java/spring-ioc-aop.md | java/springboot-jpa.md | db/sql-join.md,11.15
+41,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | ai/llm-prompt.md | ds/tree.md | net/tcp-reliability.md,1.24
+41,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | ai/llm-prompt.md | net/http-https.md | ds/tree.md | ai/transformer.md | net/tcp-reliability.md | java/spring-ioc-aop.md,12.39
+41,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | ai/llm-prompt.md | ds/tree.md | ai/transformer.md | java/spring-ioc-aop.md | net/http-https.md | java/springboot-jpa.md | net/tcp-reliability.md,2592.73
+41,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | se/design-patterns.md | ai/llm-prompt.md | ds/tree.md | ai/transformer.md | java/spring-ioc-aop.md,2632.62
+41,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | ai/llm-prompt.md | net/http-https.md | ds/tree.md | ai/transformer.md | net/tcp-reliability.md | java/spring-ioc-aop.md,12.39
+41,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/process-model.md,se/process-model.md | se/design-patterns.md,2632.62
+42,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | java/collections.md | os/process-thread.md | ai/llm-prompt.md,14.26
+42,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | java/collections.md | java/spring-ioc-aop.md | db/er-model.md | java/jvm-memory.md,1.41
+42,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | java/collections.md | java/spring-ioc-aop.md | os/process-thread.md | ai/llm-prompt.md,15.66
+42,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | java/collections.md | os/process-thread.md | java/spring-ioc-aop.md | db/er-model.md,2731.78
+42,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | java/collections.md | os/process-thread.md | java/concurrency.md,2791.12
+42,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | java/collections.md | java/spring-ioc-aop.md | os/process-thread.md | ai/llm-prompt.md,15.66
+42,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md,2791.12
+43,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | web/css-layout.md | ai/rag-embedding.md,6.43
+43,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | ai/rag-embedding.md | ai/ml-basics.md | se/process-model.md | java/spring-ioc-aop.md | net/tcp-reliability.md,1.29
+43,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | ai/rag-embedding.md | web/css-layout.md | ai/ml-basics.md,7.72
+43,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | ai/ml-basics.md | ai/rag-embedding.md | se/process-model.md | web/css-layout.md,2489.31
+43,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | ai/ml-basics.md | ai/rag-embedding.md | se/process-model.md | web/css-layout.md | java/spring-ioc-aop.md | db/transaction-acid.md,2546.28
+43,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | ai/rag-embedding.md | web/css-layout.md | ai/ml-basics.md,7.72
+43,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/testing.md,se/testing.md | se/process-model.md,2546.28
+44,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | os/schedule.md | ds/sort.md | net/ip-subnet.md,13.18
+44,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | os/deadlock.md | ai/transformer.md | net/ip-subnet.md | java/collections.md,1.29
+44,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | os/deadlock.md | net/ip-subnet.md | os/schedule.md | java/collections.md,14.46
+44,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | os/schedule.md | net/ip-subnet.md | java/collections.md,2747.37
+44,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | ds/sort.md | os/schedule.md | co/asm-8086.md | java/collections.md,2797.73
+44,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | os/deadlock.md | net/ip-subnet.md | os/schedule.md | java/collections.md,14.46
+44,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | co/asm-8086.md,2797.73
+45,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | java/springboot-jpa.md | net/tcp-handshake.md | net/dns-arp.md | web/vue-fundamentals.md,12.06
+45,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | os/memory.md | os/io-fs.md | java/concurrency.md | os/schedule.md,2.49
+45,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | java/springboot-jpa.md | os/memory.md | os/io-fs.md,14.54
+45,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | os/memory.md | os/io-fs.md | net/tcp-handshake.md | net/dns-arp.md | java/springboot-jpa.md,2814.44
+45,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | os/memory.md | ds/hash-string.md | os/io-fs.md | net/tcp-handshake.md | net/dns-arp.md,2866.97
+45,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | java/springboot-jpa.md | os/memory.md | os/io-fs.md,14.54
+45,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md,2866.97
+46,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | co/asm-8086.md | os/io-fs.md | ds/linear.md | net/tcp-reliability.md | java/springboot-jpa.md,9.59
+46,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | co/asm-8086.md | se/process-model.md | co/cache.md | db/transaction-acid.md,1.83
+46,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | co/asm-8086.md | os/io-fs.md | se/process-model.md | ds/linear.md,11.41
+46,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | se/process-model.md | co/asm-8086.md | os/io-fs.md | ds/linear.md,1840.92
+46,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | net/tcp-reliability.md | se/process-model.md | co/asm-8086.md | os/io-fs.md | ds/linear.md,1896.24
+46,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | co/asm-8086.md | os/io-fs.md | se/process-model.md | ds/linear.md,11.41
+46,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | co/asm-8086.md,1896.24
+47,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md | net/ip-subnet.md | os/memory.md,7.1
+47,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md | os/memory.md | java/collections.md | java/spring-ioc-aop.md | net/ip-subnet.md,2.66
+47,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md | os/memory.md | net/ip-subnet.md,9.76
+47,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md | os/memory.md | net/ip-subnet.md | java/collections.md,1935.42
+47,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md | os/memory.md | net/ip-subnet.md,1973.08
+47,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md | os/memory.md | net/ip-subnet.md,9.76
+47,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/asm-8086.md,co/asm-8086.md,1973.08
+48,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | os/deadlock.md | os/schedule.md | java/collections.md | os/sync.md,9.51
+48,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | co/cpu-instruction.md | java/gc.md | ai/llm-prompt.md | web/js-scope.md | ai/rag-embedding.md,1.8
+48,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | os/deadlock.md | co/cpu-instruction.md | java/gc.md | os/schedule.md,11.32
+48,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | java/gc.md | os/schedule.md | co/cpu-instruction.md | ai/llm-prompt.md,2414.86
+48,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | java/gc.md | ai/rag-embedding.md | os/deadlock.md | os/schedule.md,2463.73
+48,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | os/deadlock.md | co/cpu-instruction.md | java/gc.md | os/schedule.md,11.32
+48,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/ml-basics.md,ai/ml-basics.md | ai/neural-nn.md | ai/rag-embedding.md | ai/llm-prompt.md,2463.73
+49,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | web/vue-communication.md | ai/transformer.md | net/layers.md | os/io-fs.md,12.66
+49,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | db/log-recovery.md | net/tcp-handshake.md | ai/ml-basics.md | se/uml.md,1.79
+49,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | web/vue-communication.md | ai/transformer.md | db/log-recovery.md | net/tcp-handshake.md,14.45
+49,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | web/vue-communication.md | ai/transformer.md | net/tcp-handshake.md | db/log-recovery.md,2219.79
+49,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | ai/ml-basics.md | web/vue-communication.md | ai/transformer.md,2255.38
+49,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | web/vue-communication.md | ai/transformer.md | db/log-recovery.md | net/tcp-handshake.md,14.45
+49,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/neural-nn.md,ai/neural-nn.md | ai/ml-basics.md | ai/transformer.md,2255.38
+50,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md | net/ip-subnet.md | db/normalization.md | co/cache.md,11.51
+50,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md | net/tcp-handshake.md | db/log-recovery.md | se/uml.md | os/io-fs.md,1.31
+50,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md | net/ip-subnet.md | net/tcp-handshake.md | db/log-recovery.md | db/normalization.md,12.83
+50,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md | net/ip-subnet.md | db/normalization.md | net/tcp-handshake.md | db/log-recovery.md,2407.79
+50,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md | net/ip-subnet.md | db/normalization.md | os/io-fs.md | co/number-rep.md,2480.42
+50,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md | net/ip-subnet.md | net/tcp-handshake.md | db/log-recovery.md | db/normalization.md,12.83
+50,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/transformer.md,ai/transformer.md,2480.42
+51,standard,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,java/concurrency.md,java/concurrency.md | ai/rag-embedding.md | os/process-thread.md | ds/sort.md,7.59
+51,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | net/tcp-handshake.md | net/dns-arp.md | db/log-recovery.md | os/process-thread.md | se/uml.md,1.29
+51,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | os/process-thread.md | java/concurrency.md | net/tcp-handshake.md | net/dns-arp.md | db/log-recovery.md,8.88
+51,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ds/sort.md | net/dns-arp.md | os/process-thread.md | net/tcp-handshake.md | java/concurrency.md,3373.15
+51,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | ds/sort.md | ds/linear.md | net/dns-arp.md,3423.12
+51,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | os/process-thread.md | java/concurrency.md | net/tcp-handshake.md | net/dns-arp.md | db/log-recovery.md,8.88
+51,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md,3423.12
+52,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | java/springboot-jpa.md | ai/transformer.md | net/http-https.md | java/collections.md | db/sql-join.md,7.59
+52,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/ml-basics.md | ai/neural-nn.md | ai/transformer.md,1.88
+52,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/transformer.md | java/springboot-jpa.md | ai/ml-basics.md,9.47
+52,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/ml-basics.md | ai/transformer.md | java/springboot-jpa.md,2205.57
+52,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/ml-basics.md | ai/llm-prompt.md | ai/transformer.md,2265.24
+52,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/transformer.md | java/springboot-jpa.md | ai/ml-basics.md,9.47
+52,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/ml-basics.md | ai/llm-prompt.md | ai/transformer.md,2265.24
+53,standard,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | java/collections.md | java/springboot-jpa.md | web/css-layout.md | ai/rag-embedding.md,13.21
+53,standard,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | net/tcp-handshake.md | ai/rag-embedding.md | se/design-patterns.md | os/schedule.md | net/layers.md,2.89
+53,standard,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | java/collections.md | net/tcp-handshake.md | java/springboot-jpa.md | web/css-layout.md,16.1
+53,standard,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | se/design-patterns.md | java/collections.md | net/tcp-handshake.md,2212.26
+53,standard,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | se/design-patterns.md | os/schedule.md | java/collections.md,2246.79
+53,standard,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | java/collections.md | net/tcp-handshake.md | java/springboot-jpa.md | web/css-layout.md,16.1
+53,standard,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md,2246.79
+54,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | db/sql-join.md | os/sync.md | os/io-fs.md | java/springboot-jpa.md,16.48
+54,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | db/mvcc-lock.md | os/sync.md | ai/transformer.md | java/collections.md | java/spring-ioc-aop.md | co/cpu-instruction.md,2.66
+54,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | os/sync.md | db/mvcc-lock.md | db/sql-join.md | ai/transformer.md,19.14
+54,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | db/mvcc-lock.md | os/sync.md | java/collections.md | db/sql-join.md,2927.66
+54,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | co/cpu-instruction.md | db/mvcc-lock.md | os/sync.md | java/collections.md,3003.94
+54,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | os/sync.md | db/mvcc-lock.md | db/sql-join.md | ai/transformer.md,19.14
+54,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/transaction-acid.md,db/transaction-acid.md | db/mvcc-lock.md | db/log-recovery.md | db/sql-join.md,3003.94
+55,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | os/io-fs.md | java/springboot-jpa.md | co/cache.md | os/memory.md | ai/rag-embedding.md,17.18
+55,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | co/cpu-instruction.md | co/cache.md | os/memory.md | ai/llm-prompt.md,2.01
+55,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | co/cache.md | db/transaction-acid.md | os/io-fs.md | co/cpu-instruction.md,19.19
+55,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | co/cache.md | co/cpu-instruction.md | os/io-fs.md,2206.27
+55,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | co/cache.md | co/cpu-instruction.md | os/io-fs.md,2240.28
+55,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | co/cache.md | db/transaction-acid.md | os/io-fs.md | co/cpu-instruction.md,19.19
+55,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md,2240.28
+56,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ds/tree.md | db/sql-join.md | java/collections.md | ds/linear.md | ai/ml-basics.md,15.12
+56,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ds/linear.md | java/collections.md | web/event-loop.md | web/vue-fundamentals.md | net/tcp-handshake.md | se/design-patterns.md,2.19
+56,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ds/linear.md | java/collections.md | ds/tree.md | db/sql-join.md | web/event-loop.md | web/vue-fundamentals.md | net/tcp-handshake.md,17.31
+56,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ds/linear.md | java/collections.md | ds/tree.md | db/sql-join.md | web/vue-fundamentals.md,2267.64
+56,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ds/linear.md | java/collections.md | ds/tree.md | db/sql-join.md | web/vue-fundamentals.md,2310.49
+56,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ds/linear.md | java/collections.md | ds/tree.md | db/sql-join.md | web/event-loop.md | web/vue-fundamentals.md | net/tcp-handshake.md,17.31
+56,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/sql-join.md,2310.49
+57,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | db/index-btree.md | java/collections.md | ds/graph.md | ds/sort.md,15.15
+57,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | web/vue-fundamentals.md | ds/hash-string.md | ds/linear.md | db/sql-join.md,1.35
+57,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | db/index-btree.md | web/vue-fundamentals.md | java/collections.md | ds/graph.md | ds/hash-string.md,16.5
+57,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | ds/hash-string.md | web/vue-fundamentals.md | ds/linear.md | java/collections.md | db/index-btree.md,2467.12
+57,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | ds/hash-string.md | web/vue-fundamentals.md | ds/linear.md | db/normalization.md | java/collections.md,2507.02
+57,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | db/index-btree.md | web/vue-fundamentals.md | java/collections.md | ds/graph.md | ds/hash-string.md,16.5
+57,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/tree.md,ds/tree.md | ds/hash-string.md | ds/linear.md | ds/graph.md,2507.02
+58,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | db/index-btree.md | net/tcp-reliability.md | ds/tree.md | ds/sort.md | db/mvcc-lock.md,13.76
+58,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | web/event-loop.md | se/design-patterns.md | db/er-model.md | db/normalization.md | os/io-fs.md | java/springboot-jpa.md,3.04
+58,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | db/index-btree.md | web/event-loop.md | net/tcp-reliability.md | se/design-patterns.md | db/er-model.md | ds/tree.md | db/normalization.md,16.81
+58,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | db/normalization.md | ds/tree.md | db/er-model.md | web/event-loop.md | se/design-patterns.md,3158.46
+58,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | os/schedule.md | db/normalization.md | ds/tree.md | db/er-model.md | ds/linear.md,3199.55
+58,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | db/index-btree.md | web/event-loop.md | net/tcp-reliability.md | se/design-patterns.md | db/er-model.md | ds/tree.md | db/normalization.md,16.81
+58,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | ds/tree.md | ds/linear.md,3199.55
+59,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | ds/graph.md | co/cache.md | os/schedule.md | db/index-btree.md,9.85
+59,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | db/log-recovery.md | ds/tree.md | os/memory.md | net/tcp-handshake.md | ds/graph.md | db/transaction-acid.md,2.67
+59,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | ds/graph.md | db/log-recovery.md | co/cache.md | ds/tree.md | os/memory.md,12.52
+59,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | os/schedule.md | ds/graph.md | co/cache.md | ds/tree.md | os/memory.md,2716.47
+59,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | os/schedule.md | ds/graph.md | co/cache.md | ds/tree.md | os/deadlock.md,2750.1
+59,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | ds/graph.md | db/log-recovery.md | co/cache.md | ds/tree.md | os/memory.md,12.52
+59,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/sort.md,ds/sort.md | ds/graph.md | ds/tree.md | ds/hash-string.md,2750.1
+60,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/dns-arp.md | java/collections.md | os/deadlock.md | db/sql-join.md,13.17
+60,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | db/sql-join.md | net/http-https.md | net/layers.md | java/springboot-jpa.md,1.36
+60,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | db/sql-join.md | net/dns-arp.md | net/http-https.md | java/collections.md,14.53
+60,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/layers.md | net/http-https.md | net/dns-arp.md,2733.87
+60,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/layers.md | net/dns-arp.md | net/http-https.md,2805.11
+60,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | db/sql-join.md | net/dns-arp.md | net/http-https.md | java/collections.md,14.53
+60,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/layers.md | net/dns-arp.md | net/http-https.md,2805.11
+61,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | co/cpu-instruction.md | os/io-fs.md | os/sync.md | java/springboot-jpa.md,13.66
+61,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | net/layers.md | os/sync.md | ai/llm-prompt.md,1.54
+61,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | os/sync.md | co/cpu-instruction.md | net/layers.md | os/io-fs.md,15.2
+61,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | os/sync.md | net/layers.md | os/io-fs.md,2587.61
+61,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | os/sync.md | net/layers.md | os/io-fs.md,2654.45
+61,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | os/sync.md | co/cpu-instruction.md | net/layers.md | os/io-fs.md,15.2
+61,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | net/layers.md | net/http-https.md,2654.45
+62,paraphrase,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,net/dns-arp.md,net/dns-arp.md | net/http-https.md | net/ip-subnet.md | web/vue-communication.md,13.37
+62,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | ds/linear.md | web/event-loop.md | web/vue-fundamentals.md | net/tcp-reliability.md | net/dns-arp.md | net/tcp-handshake.md | web/vue-communication.md,2.71
+62,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/dns-arp.md | ds/linear.md | web/event-loop.md | net/ip-subnet.md | web/vue-fundamentals.md,16.08
+62,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | web/event-loop.md | net/dns-arp.md | net/ip-subnet.md | net/tcp-reliability.md,2805.35
+62,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | web/event-loop.md | net/dns-arp.md | net/ip-subnet.md | net/tcp-reliability.md,2840.86
+62,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/dns-arp.md | ds/linear.md | web/event-loop.md | net/ip-subnet.md | web/vue-fundamentals.md,16.08
+62,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/http-https.md,net/http-https.md | net/dns-arp.md | net/ip-subnet.md | net/tcp-reliability.md,2840.86
+63,paraphrase,dense,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,os/schedule.md,os/schedule.md | os/io-fs.md | ds/sort.md | web/event-loop.md | os/process-thread.md | ai/rag-embedding.md,15.67
+63,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | os/sync.md | os/memory.md | ds/graph.md | os/schedule.md,1.42
+63,paraphrase,hybrid_rrf,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,os/process-thread.md,os/process-thread.md | os/deadlock.md | os/schedule.md | os/io-fs.md | ds/sort.md,17.09
+63,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/schedule.md | os/process-thread.md | ds/sort.md | os/io-fs.md | os/sync.md,3115.21
+63,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | os/schedule.md | os/sync.md | ds/sort.md,3192.69
+63,paraphrase,hybrid_rrf_rewrite,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,os/process-thread.md,os/process-thread.md | os/deadlock.md | os/schedule.md | os/io-fs.md | ds/sort.md,17.09
+63,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | os/schedule.md | os/sync.md | os/io-fs.md,3192.69
+64,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | java/springboot-jpa.md | os/schedule.md | java/jvm-memory.md,18.21
+64,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | java/jvm-memory.md | web/js-scope.md | net/tcp-reliability.md | ds/sort.md,1.35
+64,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | java/jvm-memory.md | co/cache.md | web/js-scope.md | java/springboot-jpa.md | net/tcp-reliability.md,19.57
+64,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | os/schedule.md | java/jvm-memory.md | java/springboot-jpa.md | web/js-scope.md,2437.91
+64,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | java/gc.md | se/design-patterns.md | java/concurrency.md | os/schedule.md,2484.85
+64,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | java/jvm-memory.md | co/cache.md | web/js-scope.md | java/springboot-jpa.md | net/tcp-reliability.md,19.57
+64,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | os/schedule.md,2484.85
+65,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | db/transaction-acid.md | java/springboot-jpa.md | co/cache.md | net/ip-subnet.md | db/log-recovery.md | db/mvcc-lock.md | os/sync.md,12.44
+65,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | net/tcp-handshake.md | java/jvm-memory.md | db/log-recovery.md | os/process-thread.md | db/transaction-acid.md,2.14
+65,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | db/transaction-acid.md | db/log-recovery.md | net/tcp-handshake.md | java/jvm-memory.md | java/springboot-jpa.md | co/cache.md | net/ip-subnet.md | os/process-thread.md,14.57
+65,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | db/transaction-acid.md | os/process-thread.md | net/tcp-handshake.md | db/log-recovery.md | co/cache.md | net/ip-subnet.md,2362.18
+65,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | db/transaction-acid.md | os/process-thread.md | net/tcp-handshake.md | db/log-recovery.md | co/cache.md,2400.85
+65,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | db/transaction-acid.md | db/log-recovery.md | net/tcp-handshake.md | java/jvm-memory.md | java/springboot-jpa.md | co/cache.md | net/ip-subnet.md | os/process-thread.md,14.57
+65,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/io-fs.md,os/io-fs.md | os/process-thread.md,2400.85
+66,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | os/process-thread.md | java/collections.md | java/concurrency.md | co/cpu-instruction.md,13.58
+66,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | java/gc.md | os/sync.md | co/cpu-instruction.md | co/asm-8086.md | net/ip-subnet.md | web/js-scope.md,1.55
+66,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | co/cpu-instruction.md | os/process-thread.md | java/gc.md | os/sync.md | java/collections.md,15.13
+66,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | os/process-thread.md | co/cpu-instruction.md | java/gc.md | os/sync.md,3479.57
+66,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | os/process-thread.md | co/cache.md | co/cpu-instruction.md | java/gc.md | os/sync.md,3557.06
+66,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | co/cpu-instruction.md | os/process-thread.md | java/gc.md | os/sync.md | java/collections.md,15.13
+66,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | java/gc.md | java/concurrency.md | java/collections.md | java/springboot-jpa.md,3557.06
+67,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | web/js-scope.md | db/index-btree.md | ds/tree.md | ds/linear.md,15.98
+67,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | web/js-scope.md | java/springboot-jpa.md | se/design-patterns.md | java/jvm-memory.md | java/spring-ioc-aop.md | se/uml.md | os/deadlock.md,1.43
+67,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | web/js-scope.md | db/index-btree.md | java/springboot-jpa.md | ds/tree.md | se/design-patterns.md | java/jvm-memory.md,17.41
+67,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | web/js-scope.md | se/design-patterns.md | db/index-btree.md | ds/tree.md | java/spring-ioc-aop.md,2799.48
+67,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | web/js-scope.md | se/design-patterns.md | db/index-btree.md | ds/tree.md,2846.51
+67,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | web/js-scope.md | db/index-btree.md | java/springboot-jpa.md | ds/tree.md | se/design-patterns.md | java/jvm-memory.md,17.41
+67,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/gc.md,java/gc.md | java/spring-ioc-aop.md | java/jvm-memory.md | java/springboot-jpa.md,2846.51
+68,paraphrase,dense,0.0,0.0,0.0,1.0,0.0,0.14285714285714285,0.3333333333333333,7,java/collections.md,java/collections.md | os/sync.md | db/sql-join.md | ai/rag-embedding.md | java/spring-ioc-aop.md | os/process-thread.md | java/concurrency.md,26.05
+68,paraphrase,bm25,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,java/collections.md,java/collections.md | os/process-thread.md | java/concurrency.md | se/design-patterns.md | os/io-fs.md | se/uml.md | os/sync.md | java/jvm-memory.md,3.51
+68,paraphrase,hybrid_rrf,0.0,0.0,1.0,1.0,1.0,0.2,0.38685280723454163,5,java/collections.md,java/collections.md | os/sync.md | os/process-thread.md | db/sql-join.md | java/concurrency.md | se/design-patterns.md | os/io-fs.md | ai/rag-embedding.md,29.56
+68,paraphrase,hybrid_rerank,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,java/collections.md,java/collections.md | java/concurrency.md | os/process-thread.md | se/design-patterns.md | os/sync.md | ai/rag-embedding.md | os/io-fs.md,3314.17
+68,paraphrase,advanced,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,java/collections.md,java/collections.md | java/concurrency.md | java/jvm-memory.md | os/process-thread.md | se/design-patterns.md | os/sync.md,3403.85
+68,paraphrase,hybrid_rrf_rewrite,0.0,0.0,1.0,1.0,1.0,0.2,0.38685280723454163,5,java/collections.md,java/collections.md | os/sync.md | os/process-thread.md | db/sql-join.md | java/concurrency.md | se/design-patterns.md | os/io-fs.md | ai/rag-embedding.md,29.56
+68,paraphrase,advanced_filter,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,java/collections.md,java/collections.md | java/concurrency.md | java/jvm-memory.md | java/spring-ioc-aop.md,3403.85
+69,paraphrase,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/mvcc-lock.md,db/mvcc-lock.md | java/spring-ioc-aop.md | db/transaction-acid.md | db/log-recovery.md | ai/neural-nn.md | db/sql-join.md,27.33
+69,paraphrase,bm25,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,se/design-patterns.md,se/design-patterns.md | java/spring-ioc-aop.md | db/log-recovery.md | java/concurrency.md | se/testing.md | db/transaction-acid.md,1.43
+69,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | db/log-recovery.md | db/transaction-acid.md | db/mvcc-lock.md | se/design-patterns.md | java/concurrency.md | se/testing.md,28.75
+69,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | db/mvcc-lock.md | se/design-patterns.md | db/transaction-acid.md | java/concurrency.md | db/log-recovery.md,2384.11
+69,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | db/mvcc-lock.md | se/design-patterns.md | db/transaction-acid.md | java/concurrency.md | db/log-recovery.md | se/testing.md,2434.34
+69,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | db/log-recovery.md | db/transaction-acid.md | db/mvcc-lock.md | se/design-patterns.md | java/concurrency.md | se/testing.md,28.75
+69,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/spring-ioc-aop.md,java/spring-ioc-aop.md | java/concurrency.md | java/springboot-jpa.md,2434.34
+70,paraphrase,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,web/event-loop.md,web/event-loop.md | web/css-layout.md | ds/sort.md | java/collections.md | ds/tree.md | ds/hash-string.md | web/js-scope.md | ai/neural-nn.md | java/spring-ioc-aop.md,14.44
+70,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | web/event-loop.md | ds/hash-string.md | ds/linear.md | ds/sort.md | java/springboot-jpa.md | java/collections.md,1.41
+70,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | web/event-loop.md | ds/sort.md | java/collections.md | ds/hash-string.md | ds/linear.md | ds/tree.md,15.86
+70,paraphrase,hybrid_rerank,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,web/event-loop.md,web/event-loop.md | web/css-layout.md | ds/sort.md | ds/linear.md | ds/hash-string.md | web/js-scope.md | java/collections.md,2210.03
+70,paraphrase,advanced,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,web/event-loop.md,web/event-loop.md | web/css-layout.md | ds/sort.md | ds/linear.md | ds/hash-string.md | os/memory.md | web/js-scope.md | java/collections.md,2248.54
+70,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/css-layout.md,web/css-layout.md | web/event-loop.md | ds/sort.md | java/collections.md | ds/hash-string.md | ds/linear.md | ds/tree.md,15.86
+70,paraphrase,advanced_filter,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,web/event-loop.md,web/event-loop.md | web/css-layout.md | web/js-scope.md,2248.54
+71,paraphrase,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,ai/rag-embedding.md,ai/rag-embedding.md | web/event-loop.md | db/log-recovery.md | web/js-scope.md | web/vue-fundamentals.md | ds/linear.md | java/springboot-jpa.md | os/io-fs.md,9.29
+71,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | web/js-scope.md | net/tcp-handshake.md | os/io-fs.md | net/ip-subnet.md | ds/sort.md | db/log-recovery.md,1.84
+71,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | web/js-scope.md | os/io-fs.md | ai/rag-embedding.md | db/log-recovery.md | net/tcp-handshake.md | web/vue-fundamentals.md | ds/linear.md,11.13
+71,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | web/js-scope.md | ai/rag-embedding.md | db/log-recovery.md | ds/sort.md | os/io-fs.md | ds/linear.md,2936.49
+71,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | web/js-scope.md | ai/rag-embedding.md | db/log-recovery.md | ds/sort.md | os/io-fs.md | ds/linear.md,2978.58
+71,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | web/js-scope.md | os/io-fs.md | ai/rag-embedding.md | db/log-recovery.md | net/tcp-handshake.md | web/vue-fundamentals.md | ds/linear.md,11.13
+71,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/event-loop.md,web/event-loop.md | web/js-scope.md | web/vue-fundamentals.md,2978.58
+72,paraphrase,dense,0.0,0.0,0.0,1.0,0.0,0.125,0.31546487678572877,8,web/css-layout.md,web/css-layout.md | os/memory.md | web/event-loop.md | java/springboot-jpa.md | db/log-recovery.md | java/collections.md | ai/rag-embedding.md | web/vue-fundamentals.md,14.85
+72,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/event-loop.md | web/css-layout.md | net/tcp-handshake.md | os/memory.md | db/log-recovery.md,2.08
+72,paraphrase,hybrid_rrf,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,web/css-layout.md,web/css-layout.md | web/event-loop.md | web/vue-fundamentals.md | os/memory.md | java/springboot-jpa.md | db/log-recovery.md | net/tcp-handshake.md | java/collections.md,16.94
+72,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/event-loop.md | db/log-recovery.md | os/memory.md | ai/rag-embedding.md | net/tcp-handshake.md,3002.62
+72,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/event-loop.md | db/log-recovery.md | os/memory.md,3060.06
+72,paraphrase,hybrid_rrf_rewrite,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,web/css-layout.md,web/css-layout.md | web/event-loop.md | web/vue-fundamentals.md | os/memory.md | java/springboot-jpa.md | db/log-recovery.md | net/tcp-handshake.md | java/collections.md,16.94
+72,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/event-loop.md | web/vue-communication.md | web/css-layout.md,3060.06
+73,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | java/collections.md | se/design-patterns.md | java/gc.md | se/process-model.md,13.72
+73,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | se/uml.md,2.44
+73,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | java/collections.md | se/design-patterns.md,16.16
+73,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | se/design-patterns.md | se/uml.md,2022.17
+73,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | se/process-model.md | se/design-patterns.md,2068.16
+73,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | java/collections.md | se/design-patterns.md,16.16
+73,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md,2068.16
+74,paraphrase,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | java/collections.md | os/schedule.md | ai/rag-embedding.md | ds/sort.md | db/index-btree.md,19.6
+74,paraphrase,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | db/log-recovery.md | se/process-model.md | java/spring-ioc-aop.md | net/tcp-handshake.md,3.36
+74,paraphrase,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | db/log-recovery.md | java/collections.md | os/schedule.md | ai/rag-embedding.md | ds/sort.md | se/process-model.md,22.96
+74,paraphrase,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | ds/sort.md | os/schedule.md | se/process-model.md,2817.8
+74,paraphrase,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | se/design-patterns.md | ds/sort.md | os/schedule.md | se/process-model.md,2854.34
+74,paraphrase,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | db/log-recovery.md | java/collections.md | os/schedule.md | ai/rag-embedding.md | ds/sort.md | se/process-model.md,22.96
+74,paraphrase,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | ai/ml-basics.md,2854.34
+75,followup,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/transaction-acid.md,db/transaction-acid.md | db/mvcc-lock.md | java/collections.md | db/log-recovery.md | ai/rag-embedding.md | net/tcp-handshake.md | java/gc.md | db/sql-join.md,16.32
+75,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | java/collections.md | db/log-recovery.md | ai/transformer.md | se/process-model.md | db/sql-join.md | ds/tree.md,1.3
+75,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | db/log-recovery.md | db/sql-join.md | java/collections.md | ai/rag-embedding.md | ai/transformer.md,17.62
+75,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | db/log-recovery.md | se/process-model.md | net/tcp-handshake.md | ai/rag-embedding.md | ai/transformer.md | java/gc.md,1725.82
+75,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | db/log-recovery.md | ai/transformer.md | web/event-loop.md | ai/rag-embedding.md | db/sql-join.md,2600.33
+75,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | java/collections.md | db/log-recovery.md | ai/transformer.md | db/sql-join.md | ai/rag-embedding.md,17.42
+75,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/mvcc-lock.md,db/mvcc-lock.md | db/transaction-acid.md | db/log-recovery.md | db/sql-join.md,2600.33
+76,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | os/sync.md | java/gc.md | co/number-rep.md | ai/ml-basics.md,16.46
+76,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | os/process-thread.md | net/http-https.md | net/tcp-reliability.md | se/uml.md | os/deadlock.md,1.35
+76,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | os/process-thread.md | os/sync.md | java/gc.md | net/http-https.md | co/number-rep.md | net/tcp-reliability.md,17.8
+76,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | net/tcp-reliability.md | os/process-thread.md | co/number-rep.md | os/sync.md | ai/ml-basics.md,2001.08
+76,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/http-https.md | net/layers.md | os/process-thread.md,2476.71
+76,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | net/tcp-reliability.md | os/process-thread.md | os/sync.md,33.44
+76,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/tcp-reliability.md | net/http-https.md | net/layers.md,2476.71
+77,followup,dense,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,os/sync.md,os/sync.md | net/tcp-handshake.md | net/http-https.md | java/springboot-jpa.md | os/deadlock.md | web/event-loop.md | db/transaction-acid.md,17.19
+77,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | se/uml.md | ai/rag-embedding.md | net/http-https.md | se/design-patterns.md | net/layers.md | web/js-scope.md | db/sql-join.md,2.21
+77,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | os/sync.md | se/uml.md | ai/rag-embedding.md | se/design-patterns.md | net/layers.md,19.4
+77,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | se/design-patterns.md | net/http-https.md | os/deadlock.md | net/layers.md | os/sync.md,2035.32
+77,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | os/sync.md | se/design-patterns.md | os/process-thread.md | net/http-https.md | db/log-recovery.md | net/dns-arp.md,2568.06
+77,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | se/uml.md | os/sync.md | java/springboot-jpa.md | se/design-patterns.md | web/js-scope.md | db/log-recovery.md,20.78
+77,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-handshake.md,net/tcp-handshake.md | net/http-https.md | net/dns-arp.md,2568.06
+78,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | web/event-loop.md | ai/neural-nn.md | db/sql-join.md | ai/rag-embedding.md | db/transaction-acid.md,8.31
+78,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | java/collections.md | os/deadlock.md | db/sql-join.md | ai/rag-embedding.md | db/mvcc-lock.md,2.1
+78,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | db/sql-join.md | java/collections.md | web/event-loop.md | ai/neural-nn.md | os/deadlock.md | ai/rag-embedding.md,10.41
+78,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | java/collections.md | db/sql-join.md | os/deadlock.md | ai/neural-nn.md | ai/rag-embedding.md | web/event-loop.md,1887.93
+78,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | net/layers.md,2848.57
+78,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | db/log-recovery.md | db/sql-join.md | ai/rag-embedding.md,30.04
+78,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,net/tcp-reliability.md,net/tcp-reliability.md | net/tcp-handshake.md | net/layers.md | net/http-https.md,2848.57
+79,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | net/layers.md | net/http-https.md | net/tcp-reliability.md | db/normalization.md | web/vue-communication.md | co/cpu-instruction.md,9.71
+79,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | se/uml.md | web/vue-communication.md | co/cache.md | net/layers.md | net/tcp-reliability.md,1.22
+79,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | net/layers.md | web/vue-communication.md | net/tcp-reliability.md | se/uml.md | net/http-https.md,10.93
+79,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | net/layers.md | web/vue-communication.md | net/tcp-reliability.md | net/http-https.md | co/cache.md,2013.01
+79,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/sync.md | os/schedule.md | os/deadlock.md,2269.99
+79,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/schedule.md | se/uml.md | java/jvm-memory.md | os/deadlock.md | os/sync.md,23.94
+79,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/process-thread.md,os/process-thread.md | os/sync.md | os/schedule.md | os/deadlock.md,2269.99
+80,followup,dense,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,java/collections.md,java/collections.md | ai/neural-nn.md | web/vue-communication.md | ai/ml-basics.md | ds/sort.md | os/schedule.md | db/index-btree.md,9.72
+80,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | ds/sort.md | se/design-patterns.md | db/er-model.md | web/vue-fundamentals.md | ai/rag-embedding.md,2.47
+80,followup,hybrid_rrf,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,ds/sort.md,ds/sort.md | java/collections.md | os/memory.md | ai/neural-nn.md | se/design-patterns.md | web/vue-communication.md | ai/ml-basics.md | db/er-model.md,12.19
+80,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | ds/sort.md | db/index-btree.md | ai/neural-nn.md | web/vue-communication.md | db/er-model.md | se/design-patterns.md | os/schedule.md | ai/ml-basics.md,2133.53
+80,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | ds/sort.md | web/vue-communication.md | ds/graph.md | java/gc.md | db/sql-join.md,3330.4
+80,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md | co/cache.md | ds/sort.md | java/concurrency.md | java/collections.md | db/sql-join.md | web/css-layout.md,26.82
+80,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/memory.md,os/memory.md,3330.4
+81,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | os/io-fs.md | se/testing.md,12.64
+81,followup,bm25,0.0,0.0,1.0,1.0,1.0,0.2,0.38685280723454163,5,se/uml.md,se/uml.md | net/http-https.md | db/log-recovery.md | ai/llm-prompt.md | os/deadlock.md | os/process-thread.md | db/mvcc-lock.md | se/testing.md | se/design-patterns.md,1.23
+81,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | se/testing.md | se/uml.md | net/http-https.md | db/log-recovery.md | ai/llm-prompt.md | os/io-fs.md,13.87
+81,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | os/process-thread.md | os/io-fs.md | se/testing.md | db/mvcc-lock.md | se/uml.md | ai/llm-prompt.md,1988.96
+81,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | se/design-patterns.md | db/mvcc-lock.md | se/testing.md | se/uml.md | net/tcp-handshake.md,2799.88
+81,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md | se/uml.md | ai/llm-prompt.md | db/mvcc-lock.md | db/log-recovery.md | java/concurrency.md,32.58
+81,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,os/deadlock.md,os/deadlock.md,2799.88
+82,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ai/rag-embedding.md | java/springboot-jpa.md | os/deadlock.md | net/dns-arp.md,16.87
+82,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/er-model.md | se/uml.md | java/springboot-jpa.md | net/tcp-handshake.md | os/io-fs.md,1.27
+82,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/er-model.md | se/uml.md | ai/rag-embedding.md | java/springboot-jpa.md,18.13
+82,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | db/er-model.md | ai/rag-embedding.md | java/springboot-jpa.md | net/tcp-handshake.md,1892.41
+82,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ai/rag-embedding.md | os/io-fs.md | ds/tree.md | java/springboot-jpa.md,2742.82
+82,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md | ai/rag-embedding.md | ds/tree.md | os/io-fs.md | java/springboot-jpa.md,26.6
+82,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/index-btree.md,db/index-btree.md,2742.82
+83,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | java/springboot-jpa.md | os/io-fs.md | web/event-loop.md | co/cache.md | os/deadlock.md | java/spring-ioc-aop.md,16.53
+83,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | java/gc.md | db/sql-join.md | os/schedule.md | ai/transformer.md | se/design-patterns.md | os/sync.md,1.24
+83,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | java/gc.md | java/springboot-jpa.md | os/io-fs.md | db/sql-join.md | os/schedule.md | web/event-loop.md | ai/transformer.md,17.77
+83,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | java/gc.md | se/design-patterns.md | os/io-fs.md | web/event-loop.md | co/cache.md | os/schedule.md | java/springboot-jpa.md,2135.36
+83,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | ai/rag-embedding.md | db/mvcc-lock.md | java/gc.md | se/process-model.md | net/tcp-handshake.md,2126.29
+83,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | net/tcp-handshake.md | java/springboot-jpa.md | se/process-model.md | ai/rag-embedding.md,29.13
+83,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | db/mvcc-lock.md,2126.29
+84,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/spring-ioc-aop.md | web/js-scope.md | java/collections.md | os/sync.md | db/transaction-acid.md | db/sql-join.md,16.06
+84,followup,bm25,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/sql-join.md,db/sql-join.md | java/concurrency.md | db/log-recovery.md | net/tcp-handshake.md | java/jvm-memory.md | se/uml.md | se/design-patterns.md,2.53
+84,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | db/sql-join.md | db/log-recovery.md | java/spring-ioc-aop.md | net/tcp-handshake.md | web/js-scope.md | java/collections.md,18.59
+84,followup,hybrid_rerank,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,db/sql-join.md,db/sql-join.md | java/concurrency.md | os/sync.md | java/collections.md | web/js-scope.md | java/spring-ioc-aop.md | se/uml.md,2046.46
+84,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | se/design-patterns.md | db/mvcc-lock.md | os/deadlock.md | se/process-model.md,3035.15
+84,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | db/mvcc-lock.md | db/sql-join.md | os/process-thread.md | net/dns-arp.md,41.17
+84,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/collections.md,3035.15
+85,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | ds/linear.md | os/schedule.md | ds/graph.md | os/deadlock.md | java/springboot-jpa.md | db/log-recovery.md,11.46
+85,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | os/schedule.md | ds/linear.md | web/vue-fundamentals.md | net/tcp-reliability.md | ai/neural-nn.md | java/jvm-memory.md | net/http-https.md,2.07
+85,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | ds/linear.md | os/schedule.md | ds/graph.md | web/vue-fundamentals.md | net/tcp-reliability.md | os/deadlock.md,13.54
+85,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | ds/linear.md | os/schedule.md | ds/graph.md | os/deadlock.md | ai/neural-nn.md,2160.85
+85,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | ds/linear.md | web/event-loop.md | os/process-thread.md | db/transaction-acid.md | os/schedule.md,3272.04
+85,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | ds/linear.md | web/event-loop.md | java/springboot-jpa.md | os/process-thread.md | java/collections.md | web/vue-communication.md,33.93
+85,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/concurrency.md,java/concurrency.md | java/jvm-memory.md | java/collections.md | java/springboot-jpa.md,3272.04
+86,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | co/cache.md | java/jvm-memory.md | web/css-layout.md | ds/sort.md | java/springboot-jpa.md | ai/rag-embedding.md | ds/graph.md,9.88
+86,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | os/memory.md | ds/tree.md | web/css-layout.md | ds/linear.md | co/cache.md | os/process-thread.md,2.63
+86,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | co/cache.md | ds/hash-string.md | java/jvm-memory.md | os/memory.md | ds/tree.md | web/css-layout.md,12.51
+86,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/linear.md | ds/sort.md | ds/hash-string.md | os/memory.md | java/jvm-memory.md | co/cache.md | ds/tree.md,2362.79
+86,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/hash-string.md | ds/linear.md | ds/tree.md,2242.37
+86,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md | ds/tree.md | ds/hash-string.md | ds/linear.md | db/sql-join.md,27.78
+86,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/collections.md,java/collections.md,2242.37
+87,followup,dense,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,db/transaction-acid.md,db/transaction-acid.md | os/deadlock.md | db/mvcc-lock.md | web/event-loop.md | os/memory.md | ai/ml-basics.md | ds/graph.md | co/number-rep.md | db/index-btree.md,8.57
+87,followup,bm25,0.0,0.0,0.0,1.0,0.0,0.1111111111111111,0.3010299956639812,9,db/log-recovery.md,db/log-recovery.md | se/design-patterns.md | net/tcp-handshake.md | se/uml.md | net/http-https.md | web/js-scope.md | ds/tree.md | os/io-fs.md | java/jvm-memory.md | ds/sort.md,2.01
+87,followup,hybrid_rrf,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,db/log-recovery.md,db/log-recovery.md | db/transaction-acid.md | os/deadlock.md | se/design-patterns.md | db/mvcc-lock.md | net/tcp-handshake.md | se/uml.md | web/event-loop.md | net/http-https.md | os/memory.md,10.59
+87,followup,hybrid_rerank,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,web/js-scope.md,web/js-scope.md | os/memory.md | os/io-fs.md | db/transaction-acid.md | net/http-https.md | ds/graph.md | ai/ml-basics.md | os/deadlock.md | se/design-patterns.md | net/tcp-handshake.md,2210.86
+87,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | os/process-thread.md | co/cache.md | os/sync.md | java/concurrency.md | java/gc.md,4207.09
+87,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | co/cpu-instruction.md | os/process-thread.md | java/collections.md | se/uml.md | java/gc.md | java/concurrency.md | os/sync.md,27.14
+87,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,java/jvm-memory.md,java/jvm-memory.md | java/concurrency.md | java/gc.md | java/collections.md,4207.09
+88,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | ai/rag-embedding.md | web/vue-communication.md | java/collections.md | web/event-loop.md | ai/neural-nn.md,11.43
+88,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | ds/hash-string.md | se/uml.md | net/tcp-handshake.md | db/normalization.md | ds/tree.md | ds/graph.md | web/event-loop.md | java/concurrency.md | db/er-model.md,2.56
+88,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/event-loop.md | ai/rag-embedding.md | ds/hash-string.md | se/uml.md | web/vue-communication.md | net/tcp-handshake.md | db/normalization.md | java/collections.md,13.99
+88,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | ds/tree.md | web/event-loop.md | ai/rag-embedding.md | ds/hash-string.md | java/collections.md | web/vue-communication.md | net/tcp-handshake.md,2395.14
+88,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | web/js-scope.md | web/event-loop.md,3181.76
+88,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | db/log-recovery.md | se/uml.md | db/sql-join.md | net/tcp-handshake.md | web/js-scope.md | ai/neural-nn.md,21.72
+88,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-fundamentals.md,web/vue-fundamentals.md | web/vue-communication.md | web/js-scope.md | web/event-loop.md,3181.76
+89,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | net/ip-subnet.md | java/springboot-jpa.md | net/dns-arp.md | web/vue-fundamentals.md | ds/graph.md,6.89
+89,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | java/springboot-jpa.md | net/ip-subnet.md | ai/llm-prompt.md | se/design-patterns.md | net/layers.md | db/normalization.md,2.02
+89,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | net/ip-subnet.md | java/springboot-jpa.md | web/vue-fundamentals.md | net/dns-arp.md | ai/llm-prompt.md | se/design-patterns.md,8.91
+89,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | se/design-patterns.md | web/vue-fundamentals.md | java/springboot-jpa.md | net/ip-subnet.md | net/dns-arp.md | ai/llm-prompt.md,1849.41
+89,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | se/design-patterns.md | web/event-loop.md,2608.9
+89,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | java/springboot-jpa.md | web/vue-fundamentals.md | net/ip-subnet.md | net/dns-arp.md | se/design-patterns.md | web/event-loop.md,24.01
+89,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/vue-communication.md,web/vue-communication.md | web/vue-fundamentals.md | web/event-loop.md,2608.9
+90,followup,dense,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,ai/rag-embedding.md,ai/rag-embedding.md | os/sync.md | web/js-scope.md | web/event-loop.md | java/collections.md | ai/neural-nn.md | se/design-patterns.md,15.64
+90,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/sync.md | ai/ml-basics.md | java/concurrency.md,1.24
+90,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/sync.md | ai/rag-embedding.md | ai/ml-basics.md | java/concurrency.md | web/event-loop.md,16.87
+90,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/sync.md | java/concurrency.md | web/event-loop.md | ai/ml-basics.md,2018.82
+90,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | os/sync.md | java/concurrency.md | se/design-patterns.md | se/testing.md | ai/ml-basics.md,3496.35
+90,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | db/log-recovery.md | se/testing.md | java/collections.md | net/tcp-handshake.md | se/uml.md | os/sync.md | web/vue-communication.md,24.05
+90,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,web/js-scope.md,web/js-scope.md | web/vue-communication.md | web/event-loop.md,3496.35
+91,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | java/concurrency.md | web/event-loop.md | ai/transformer.md | ai/rag-embedding.md | java/springboot-jpa.md | db/index-btree.md | co/cache.md,13.07
+91,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/transformer.md | web/vue-fundamentals.md | co/asm-8086.md | ds/tree.md | co/number-rep.md | java/jvm-memory.md | net/tcp-reliability.md,1.31
+91,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/transformer.md | java/concurrency.md | web/event-loop.md | web/vue-fundamentals.md | co/asm-8086.md | ai/rag-embedding.md,14.38
+91,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/transformer.md | java/concurrency.md | ds/tree.md | web/vue-fundamentals.md | java/springboot-jpa.md | web/event-loop.md,2145.83
+91,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | ai/transformer.md | se/process-model.md,2657.9
+91,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/transformer.md | java/collections.md | java/spring-ioc-aop.md | ai/rag-embedding.md | db/log-recovery.md,41.18
+91,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | ai/transformer.md,2657.9
+92,followup,dense,0.0,0.0,0.0,1.0,0.0,0.1111111111111111,0.3010299956639812,9,db/sql-join.md,db/sql-join.md | net/tcp-reliability.md | net/tcp-handshake.md | java/springboot-jpa.md | os/schedule.md | db/transaction-acid.md | net/dns-arp.md | os/memory.md | ai/llm-prompt.md,12.13
+92,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/transformer.md | os/schedule.md | web/css-layout.md | ai/rag-embedding.md | net/tcp-reliability.md | java/gc.md | os/process-thread.md,1.28
+92,followup,hybrid_rrf,0.0,1.0,1.0,1.0,1.0,0.3333333333333333,0.5,3,net/tcp-reliability.md,net/tcp-reliability.md | os/schedule.md | ai/llm-prompt.md | db/sql-join.md | ai/transformer.md | net/tcp-handshake.md | java/springboot-jpa.md | web/css-layout.md | ai/rag-embedding.md,13.4
+92,followup,hybrid_rerank,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,os/schedule.md,os/schedule.md | ai/llm-prompt.md | ai/rag-embedding.md | db/sql-join.md | net/tcp-reliability.md | ai/transformer.md | net/tcp-handshake.md | web/css-layout.md,2162.79
+92,followup,advanced,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | os/schedule.md | ai/transformer.md,2818.48
+92,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ai/llm-prompt.md,ai/llm-prompt.md | ai/rag-embedding.md | os/schedule.md | java/collections.md | ai/transformer.md | java/springboot-jpa.md,37.83
+92,followup,advanced_filter,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,ai/rag-embedding.md,ai/rag-embedding.md | ai/llm-prompt.md | ai/transformer.md,2818.48
+93,followup,dense,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,os/schedule.md,os/schedule.md | web/event-loop.md | ds/linear.md | os/sync.md | ai/ml-basics.md | db/transaction-acid.md | ds/graph.md | se/uml.md,6.55
+93,followup,bm25,0.0,1.0,1.0,1.0,1.0,0.5,0.6309297535714575,2,ds/tree.md,ds/tree.md | ds/hash-string.md | ds/sort.md | ai/ml-basics.md | net/tcp-handshake.md | se/design-patterns.md | ds/graph.md,1.32
+93,followup,hybrid_rrf,0.0,0.0,1.0,1.0,1.0,0.25,0.43067655807339306,4,ds/graph.md,ds/graph.md | ds/tree.md | os/schedule.md | ds/hash-string.md | web/event-loop.md | ds/linear.md | ds/sort.md | os/sync.md | ai/ml-basics.md,7.87
+93,followup,hybrid_rerank,0.0,0.0,1.0,1.0,1.0,0.25,0.43067655807339306,4,ds/sort.md,ds/sort.md | ds/tree.md | se/design-patterns.md | ds/hash-string.md | ai/ml-basics.md | ds/graph.md | os/schedule.md | net/tcp-handshake.md | ds/linear.md,2392.86
+93,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/sort.md | ds/linear.md | ds/tree.md | se/design-patterns.md | ai/ml-basics.md | co/cpu-instruction.md,4281.4
+93,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/linear.md | net/tcp-handshake.md | ds/tree.md | ds/sort.md | java/collections.md | ai/rag-embedding.md | se/uml.md | db/log-recovery.md,22.98
+93,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/hash-string.md,ds/hash-string.md | ds/sort.md | ds/linear.md | ds/tree.md,4281.4
+94,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | co/number-rep.md | os/deadlock.md | ds/tree.md,14.67
+94,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | se/design-patterns.md | db/normalization.md | ai/ml-basics.md | ds/hash-string.md | ds/tree.md,2.63
+94,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | se/design-patterns.md | ds/sort.md | co/number-rep.md | db/normalization.md | ai/ml-basics.md,17.3
+94,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | se/design-patterns.md | ds/sort.md | ds/hash-string.md | ai/ml-basics.md,2205.88
+94,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | os/schedule.md | ds/sort.md | se/design-patterns.md | ai/ml-basics.md,4432.23
+94,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | net/tcp-handshake.md | java/collections.md | db/normalization.md | net/ip-subnet.md,31.3
+94,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,ds/graph.md,ds/graph.md | ds/sort.md | ds/hash-string.md | ds/tree.md,4432.23
+95,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | ds/sort.md | os/schedule.md | ds/hash-string.md | os/deadlock.md | os/memory.md,17.12
+95,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | web/vue-fundamentals.md | os/memory.md | se/design-patterns.md | java/concurrency.md | net/tcp-reliability.md | java/gc.md,1.31
+95,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | os/memory.md | ds/sort.md | web/vue-fundamentals.md | os/schedule.md | se/design-patterns.md,18.43
+95,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | os/memory.md | java/concurrency.md | se/design-patterns.md | os/schedule.md | ds/sort.md,2380.59
+95,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | os/memory.md | se/design-patterns.md | ds/sort.md | ai/transformer.md,4076.08
+95,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md | web/vue-fundamentals.md | ds/hash-string.md | db/normalization.md | se/design-patterns.md | ds/sort.md | web/event-loop.md,28.51
+95,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cache.md,co/cache.md,4076.08
+96,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | net/dns-arp.md | os/io-fs.md | java/springboot-jpa.md | ai/rag-embedding.md | os/memory.md | os/sync.md,16.03
+96,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | se/design-patterns.md | db/transaction-acid.md | ai/neural-nn.md | os/memory.md | db/log-recovery.md | net/layers.md | ds/graph.md,1.33
+96,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | net/dns-arp.md | se/design-patterns.md | db/transaction-acid.md | os/io-fs.md | ai/neural-nn.md | java/springboot-jpa.md | os/memory.md,17.36
+96,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | net/dns-arp.md | db/transaction-acid.md | os/memory.md | os/io-fs.md | ai/rag-embedding.md | ai/neural-nn.md | se/design-patterns.md,2130.62
+96,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | se/process-model.md | net/dns-arp.md | se/testing.md | net/tcp-reliability.md,3338.54
+96,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md | net/dns-arp.md | net/tcp-reliability.md | db/transaction-acid.md | java/springboot-jpa.md,31.06
+96,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/cpu-instruction.md,co/cpu-instruction.md,3338.54
+97,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ds/sort.md | ai/rag-embedding.md | ai/transformer.md | ds/linear.md | os/schedule.md,17.3
+97,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | os/deadlock.md | net/ip-subnet.md | java/jvm-memory.md | co/asm-8086.md | ai/neural-nn.md | ds/linear.md,1.49
+97,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ds/linear.md | os/deadlock.md | ds/sort.md | net/ip-subnet.md | ai/rag-embedding.md,18.79
+97,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | co/asm-8086.md | net/ip-subnet.md | ai/rag-embedding.md | ds/sort.md | ai/transformer.md,2068.29
+97,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | java/jvm-memory.md | co/cache.md | db/sql-join.md | net/ip-subnet.md,3706.46
+97,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | ai/transformer.md | net/tcp-handshake.md | se/uml.md | co/cache.md | db/sql-join.md,30.45
+97,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,co/number-rep.md,co/number-rep.md | co/cache.md | co/asm-8086.md,3706.46
+98,followup,dense,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | web/event-loop.md | ai/neural-nn.md | ai/llm-prompt.md | se/uml.md | web/css-layout.md,7.02
+98,followup,bm25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | os/sync.md | web/js-scope.md | net/layers.md | se/testing.md | db/index-btree.md,1.27
+98,followup,hybrid_rrf,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | web/event-loop.md | ai/neural-nn.md | ai/llm-prompt.md | os/sync.md | se/uml.md,8.29
+98,followup,hybrid_rerank,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | ai/neural-nn.md | net/layers.md | ai/llm-prompt.md | web/js-scope.md | web/event-loop.md,2037.35
+98,followup,advanced,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | se/process-model.md | ai/llm-prompt.md | web/js-scope.md,2086.05
+98,followup,hybrid_rrf_rewrite,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | ai/llm-prompt.md | web/js-scope.md | ds/hash-string.md | se/process-model.md | java/spring-ioc-aop.md,28.19
+98,followup,advanced_filter,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,se/design-patterns.md,se/design-patterns.md | se/process-model.md,2086.05

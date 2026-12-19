@@ -1,0 +1,74 @@
+{"id": 1, "type": "standard", "question": "为什么数据库设计一般做到第三范式就够了，范式是不是越高越好？", "gold_docs": ["db/normalization.md"], "reference": "3NF 消除部分依赖和传递依赖；范式越高连接越多、查询性能可能下降；工程上通常做到 3NF 再有控制地反范式。"}
+{"id": 2, "type": "standard", "question": "InnoDB 为什么推荐用自增的短整型做主键？", "gold_docs": ["db/index-btree.md"], "reference": "数据按主键存在聚簇索引叶子节点上，主键要短；自增插入顺序追加页，减少页分裂。"}
+{"id": 3, "type": "standard", "question": "MVCC 里的 ReadView 包含哪些内容，可见性怎么判断？", "gold_docs": ["db/mvcc-lock.md"], "reference": "记录活跃事务 ID 列表及最小、最大事务 ID；版本事务 ID 小于最小可见、大于最大不可见、在中间看是否活跃。"}
+{"id": 4, "type": "standard", "question": "undo log 和 redo log 分别用来做什么？", "gold_docs": ["db/log-recovery.md"], "reference": "undo log 记录反向操作，用于回滚和 MVCC 历史版本；redo log 记录物理修改，配 WAL 保证持久性和崩溃恢复。"}
+{"id": 5, "type": "standard", "question": "binlog 和 redo log 为什么要两阶段提交？", "gold_docs": ["db/log-recovery.md"], "reference": "redo 先写 prepare，再写 binlog，最后 commit；崩溃恢复时看 binlog 是否完整决定提交或回滚，保证两份日志一致。"}
+{"id": 6, "type": "standard", "question": "ER 图中多对多联系转关系模式要怎么处理？", "gold_docs": ["db/er-model.md"], "reference": "M:N 联系必须单独建表，主键是双方主键的组合，联系的属性也放进这张表。"}
+{"id": 7, "type": "standard", "question": "LEFT JOIN 的时候把右表的过滤条件写在 WHERE 里会有什么问题？", "gold_docs": ["db/sql-join.md"], "reference": "右表无匹配时是 NULL，WHERE 会把这些行过滤掉，效果等于 INNER JOIN；条件应写在 ON 里。"}
+{"id": 8, "type": "standard", "question": "顺序表和链表各自适合什么场景？", "gold_docs": ["ds/linear.md"], "reference": "顺序表支持 O(1) 随机访问、插入删除慢，适合读多写少；链表增删 O(1) 但查找要遍历，适合频繁增删。"}
+{"id": 9, "type": "standard", "question": "AVL 树失衡有哪四种情况，它和红黑树有什么区别？", "gold_docs": ["ds/tree.md"], "reference": "LL、RR 单旋转，LR、RL 双旋转；AVL 严格平衡查找快，红黑树约束最长路径不超过最短两倍，增删调整更少。"}
+{"id": 10, "type": "standard", "question": "Dijkstra 为什么不能处理负权边？Prim 和 Kruskal 分别适合什么图？", "gold_docs": ["ds/graph.md"], "reference": "Dijkstra 基于贪心，负权边会破坏已确定的最短距离；Prim 适合稠密图 O(n²)，Kruskal 用并查集 O(e log e) 适合稀疏图。"}
+{"id": 11, "type": "standard", "question": "快速排序最坏情况什么时候发生，怎么优化？", "gold_docs": ["ds/sort.md"], "reference": "基准选到最大或最小元素时退化为 O(n²)；三数取中、小区间插入排序、三路划分。"}
+{"id": 12, "type": "standard", "question": "KMP 的 next 数组是什么意思，为什么主串指针不用回退？", "gold_docs": ["ds/hash-string.md"], "reference": "next[j] 是模式串前 j 个字符的最长相等前后缀长度；失配时模式串指针回退到 next[j]，已匹配前缀可复用，主串指针不回退。"}
+{"id": 13, "type": "standard", "question": "TCP 为什么是三次握手而不是两次？", "gold_docs": ["net/tcp-handshake.md"], "reference": "防止已失效的历史连接请求突然到达服务端造成资源浪费，并让双方确认收发能力和初始序号。"}
+{"id": 14, "type": "standard", "question": "TIME_WAIT 状态为什么要等 2MSL？", "gold_docs": ["net/tcp-handshake.md"], "reference": "确保最后一个 ACK 能到达对方可重发，同时让旧连接的残留报文在网络中消失。"}
+{"id": 15, "type": "standard", "question": "TCP 收到三个重复的 ACK 之后会发生什么？快恢复怎么调整窗口？", "gold_docs": ["net/tcp-reliability.md"], "reference": "立即重传丢失报文（快重传）；把慢开始阈值和拥塞窗口都减半，直接进入拥塞避免（快恢复）。"}
+{"id": 16, "type": "standard", "question": "HTTP/2 和 HTTP/3 分别解决了什么问题？", "gold_docs": ["net/http-https.md"], "reference": "HTTP/2 二进制分帧、多路复用解决应用层队头阻塞；HTTP/3 基于 QUIC 的 UDP，消除 TCP 队头阻塞并支持连接迁移。"}
+{"id": 17, "type": "standard", "question": "HTTPS 握手过程中对称加密和非对称加密分别用在哪？", "gold_docs": ["net/http-https.md"], "reference": "非对称加密用来加密传输预主密钥、校验证书；之后用三个随机数生成会话密钥，用对称加密传输数据。"}
+{"id": 18, "type": "standard", "question": "从输入网址到拿到 IP 地址，DNS 递归查询和迭代查询是怎么配合的？", "gold_docs": ["net/dns-arp.md"], "reference": "客户端到本地 DNS 用递归查询；本地 DNS 向根、顶级域、权限服务器逐级迭代查询并缓存结果。"}
+{"id": 19, "type": "standard", "question": "一个 /26 的 CIDR 地址块有多少个可用主机地址？子网掩码是多少？", "gold_docs": ["net/ip-subnet.md"], "reference": "主机位 6 位，2^6-2=62 个可用地址；掩码 255.255.255.192。"}
+{"id": 20, "type": "standard", "question": "TCP 和 UDP 各适合什么应用场景？", "gold_docs": ["net/layers.md"], "reference": "TCP 面向连接可靠按序，适合 HTTP、文件传输、邮件；UDP 无连接开销小延迟低，适合 DNS、音视频、游戏直播。"}
+{"id": 21, "type": "standard", "question": "进程和线程有什么区别，各自是资源分配还是调度的基本单位？", "gold_docs": ["os/process-thread.md"], "reference": "进程是资源分配基本单位，线程是 CPU 调度基本单位；线程共享进程地址空间但有自己的栈和程序计数器，切换开销更小。"}
+{"id": 22, "type": "standard", "question": "多级反馈队列为什么不需要预知作业运行时间？", "gold_docs": ["os/schedule.md"], "reference": "新进程进最高优先级短时间片队列，用完降级；短作业在高优先级队列快速完成，长作业逐步降级，无需预先知道运行时间。"}
+{"id": 23, "type": "standard", "question": "生产者消费者问题里为什么必须先 P(empty) 再 P(mutex)？", "gold_docs": ["os/sync.md"], "reference": "若先占互斥锁再等空位，缓冲区满时生产者抱着锁阻塞，消费者拿不到锁无法取走产品，会造成死锁。"}
+{"id": 24, "type": "standard", "question": "银行家算法是怎么判断系统处于安全状态的？", "gold_docs": ["os/deadlock.md"], "reference": "计算各进程剩余需求，寻找一个安全序列使所有进程能顺序获得资源并完成，找不到则拒绝分配。"}
+{"id": 25, "type": "standard", "question": "FIFO 页面置换为什么会出现 Belady 异常？", "gold_docs": ["os/memory.md"], "reference": "FIFO 不考虑页面使用频率，物理块增加时可能换出即将访问的页，导致缺页次数反而上升。"}
+{"id": 26, "type": "standard", "question": "CLOCK 时钟置换算法是怎么工作的？", "gold_docs": ["os/memory.md"], "reference": "给每页设访问位，指针循环扫描，访问位为 0 就换出，为 1 则清零并继续，性能接近 LRU。"}
+{"id": 27, "type": "standard", "question": "select、poll、epoll 三种 IO 多路复用的区别？", "gold_docs": ["os/io-fs.md"], "reference": "select 有描述符上限且线性遍历；poll 无上限仍需遍历；epoll 用就绪列表 O(1) 获取就绪描述符，适合高并发。"}
+{"id": 28, "type": "standard", "question": "HashMap 的链表什么时候转换成红黑树？", "gold_docs": ["java/collections.md"], "reference": "链表长度大于等于 8 且数组长度大于等于 64 时树化，退化回链表的阈值是 6。"}
+{"id": 29, "type": "standard", "question": "CMS 和 G1 垃圾收集器有什么区别？", "gold_docs": ["java/gc.md"], "reference": "CMS 并发标记清除，有浮动垃圾和内存碎片；G1 把堆划分为 Region，可预测停顿时长，兼顾吞吐与延迟。"}
+{"id": 30, "type": "standard", "question": "synchronized 的锁升级过程是怎样的？", "gold_docs": ["java/concurrency.md"], "reference": "无锁、偏向锁（JDK 15 后废除）、轻量级锁（CAS 自旋）、重量级锁（内核互斥量）。"}
+{"id": 31, "type": "standard", "question": "线程池的核心参数和拒绝策略有哪些？任务提交后的执行顺序是什么？", "gold_docs": ["java/concurrency.md"], "reference": "先建核心线程，再入队，队列满扩到最大线程数，仍满则拒绝；策略有 AbortPolicy、DiscardPolicy、DiscardOldestPolicy、CallerRunsPolicy。"}
+{"id": 32, "type": "standard", "question": "Spring 是怎么解决单例 Bean 循环依赖的？", "gold_docs": ["java/spring-ioc-aop.md"], "reference": "三级缓存：先暴露提前实例化对象的引用，通过 ObjectFactory 生成早期引用；构造器注入和 prototype 无法解决。"}
+{"id": 33, "type": "standard", "question": "为什么 @Transactional 注解在同类内部方法调用时不生效？", "gold_docs": ["java/spring-ioc-aop.md"], "reference": "事务基于 AOP 动态代理，同类内方法直接调用不经过代理对象，所以不生效。"}
+{"id": 34, "type": "standard", "question": "JPA 里的 N+1 查询问题是什么，怎么解决？", "gold_docs": ["java/springboot-jpa.md"], "reference": "查列表后遍历时每个实体懒加载关联再发一条 SQL；用 join fetch、@EntityGraph 或 @BatchSize 预加载。"}
+{"id": 35, "type": "standard", "question": "BFC 是什么，能解决哪些布局问题？", "gold_docs": ["web/css-layout.md"], "reference": "块级格式化上下文是独立渲染区域；可清除浮动防止高度塌陷、阻止外边距叠加、防止被浮动元素覆盖。"}
+{"id": 36, "type": "standard", "question": "闭包是什么，为什么它能让变量留在内存里？", "gold_docs": ["web/js-scope.md"], "reference": "闭包是函数与其词法环境的组合，内部函数引用外部变量，外部函数返回后变量仍被引用而留在内存。"}
+{"id": 37, "type": "standard", "question": "事件循环里宏任务和微任务的执行顺序是怎样的？", "gold_docs": ["web/event-loop.md"], "reference": "同步代码执行完取一个宏任务，执行完立刻清空所有微任务，再渲染页面，然后取下一个宏任务。"}
+{"id": 38, "type": "standard", "question": "Vue 3 的响应式从 defineProperty 改成了什么，好处是什么？", "gold_docs": ["web/vue-fundamentals.md"], "reference": "改用 Proxy 代理整个对象，能监听属性增删、数组变化和 Map/Set，惰性递归代理。"}
+{"id": 39, "type": "standard", "question": "Vue 项目首屏加载慢可以从哪些方面优化？", "gold_docs": ["web/vue-communication.md"], "reference": "路由懒加载、图片压缩懒加载、按需引入 UI 库、gzip/br 压缩、计算属性缓存、v-if 与 v-show 选择、虚拟滚动。"}
+{"id": 40, "type": "standard", "question": "Pinia 和 provide/inject 各自适合什么场景？", "gold_docs": ["web/vue-communication.md"], "reference": "provide/inject 适合祖先向深层后代传递数据；Pinia 适合全局共享状态，API 简洁、易调试、TS 友好。"}
+{"id": 41, "type": "standard", "question": "Scrum 有哪些角色和会议？", "gold_docs": ["se/process-model.md"], "reference": "角色有产品负责人 PO、Scrum Master、开发团队；会议有迭代计划会、每日站会、评审会、回顾会。"}
+{"id": 42, "type": "standard", "question": "策略模式和大量 if-else 有什么关系？单例模式有哪几种线程安全的写法？", "gold_docs": ["se/design-patterns.md"], "reference": "策略模式把算法封装成可替换的实现类，消除大量 if-else；单例有饿汉、双重检查锁、静态内部类、枚举。"}
+{"id": 43, "type": "standard", "question": "白盒测试的覆盖标准从弱到强有哪些？", "gold_docs": ["se/testing.md"], "reference": "语句覆盖、判定覆盖、条件覆盖、判定条件覆盖、条件组合覆盖、路径覆盖。"}
+{"id": 44, "type": "standard", "question": "补码相比原码有什么优点？8 位补码的范围是多少？", "gold_docs": ["co/number-rep.md"], "reference": "符号位可参与运算、减法变加法、0 的表示唯一；范围 -128 到 127。"}
+{"id": 45, "type": "standard", "question": "Cache 的三种映射方式是什么？平均访问时间怎么算？", "gold_docs": ["co/cache.md"], "reference": "直接映射、全相联映射、组相联映射；平均访问时间 = 命中率×Cache 时间 + 未命中率×(Cache 时间+主存时间)。"}
+{"id": 46, "type": "standard", "question": "指令流水线的数据冒险和控制冒险怎么解决？", "gold_docs": ["co/cpu-instruction.md"], "reference": "数据冒险用转发技术或插入气泡、编译器指令调度；控制冒险用分支预测或延迟槽。"}
+{"id": 47, "type": "standard", "question": "8086 的物理地址是怎么算出来的？", "gold_docs": ["co/asm-8086.md"], "reference": "物理地址 = 段地址 × 16 + 偏移地址，20 位地址总线可寻址 1MB。"}
+{"id": 48, "type": "standard", "question": "过拟合怎么判断和缓解？", "gold_docs": ["ai/ml-basics.md"], "reference": "训练集误差小测试集误差大；缓解有增加数据、数据增强、L1/L2 正则、Dropout、早停、交叉验证、简化模型。"}
+{"id": 49, "type": "standard", "question": "反向传播和梯度下降是什么关系？Adam 优化器有什么优点？", "gold_docs": ["ai/neural-nn.md"], "reference": "反向传播用链式法则从输出层往回逐层求梯度，梯度下降用梯度更新参数；Adam 结合一二阶矩自适应学习率，最常用。"}
+{"id": 50, "type": "standard", "question": "Transformer 自注意力为什么要除以根号 d_k？位置编码有什么用？", "gold_docs": ["ai/transformer.md"], "reference": "防止维度大时点积过大导致 softmax 饱和梯度消失；自注意力对词序不敏感，位置编码提供顺序信息。"}
+{"id": 51, "type": "standard", "question": "RAG 的完整流程是什么，为什么需要重排？", "gold_docs": ["ai/rag-embedding.md"], "reference": "索引阶段加载、切块、向量化、入库；查询阶段向量化、检索 TopK、重排、拼提示词生成带引用答案。重排用交叉编码器精排，提升上下文精度。"}
+{"id": 52, "type": "standard", "question": "RAG 评估里 Recall@k 和 MRR 分别是什么？", "gold_docs": ["ai/rag-embedding.md"], "reference": "Recall@k 是相关文档出现在前 k 条结果中的比例；MRR 是第一个相关结果排名倒数的平均值。"}
+{"id": 53, "type": "standard", "question": "思维链提示词为什么有效？temperature 参数在不同场景怎么设置？", "gold_docs": ["ai/llm-prompt.md"], "reference": "让模型先写推理步骤再给结论，对数学逻辑题有效；temperature 越低越稳定，抽取和代码取 0 到 0.3，创意写作调高。"}
+{"id": 54, "type": "paraphrase", "question": "同一个事务里前后两次读同一行数据结果不一样，这是哪种并发问题？哪个隔离级别能解决？", "gold_docs": ["db/transaction-acid.md"], "reference": "不可重复读，由别的事务修改并提交导致；可重复读及以上隔离级别可以解决。"}
+{"id": 55, "type": "paraphrase", "question": "数据库崩溃重启后，怎么把已经提交但没来得及写回磁盘的修改恢复回来？", "gold_docs": ["db/log-recovery.md"], "reference": "重做阶段重放 redo log 中已提交但未刷盘的修改，配合 checkpoint 从检查点开始恢复。"}
+{"id": 56, "type": "paraphrase", "question": "为什么要把真实数据行都放在 B+ 树的叶子节点上，还用链表把叶子节点串起来？", "gold_docs": ["db/index-btree.md"], "reference": "非叶子节点只存键值和指针使树更矮，叶子链表支持范围查询顺序扫描。"}
+{"id": 57, "type": "paraphrase", "question": "把完全二叉树按层序放进数组后，下标为 i 的结点它的左孩子下标该怎么算？", "gold_docs": ["ds/tree.md"], "reference": "左孩子 2i，右孩子 2i+1，父结点 i/2。"}
+{"id": 58, "type": "paraphrase", "question": "怎样在一个带权连通图里选出若干条边把所有顶点连起来，而且总权值最小？", "gold_docs": ["ds/graph.md"], "reference": "求最小生成树，用 Prim（稠密图）或 Kruskal（稀疏图）。"}
+{"id": 59, "type": "paraphrase", "question": "为什么说只靠比较大小的排序算法不可能比 nlogn 更快？", "gold_docs": ["ds/sort.md"], "reference": "基于比较的排序下界是 O(n log n)，计数、桶、基数排序不走比较所以能突破。"}
+{"id": 60, "type": "paraphrase", "question": "TCP 断开连接时，为什么被动关闭的一方收到对方的 FIN 后不马上也断开？", "gold_docs": ["net/tcp-handshake.md"], "reference": "TCP 是全双工的，被动方可能还有数据要发，所以先回 ACK 进入 CLOSE_WAIT，发完再发 FIN。"}
+{"id": 61, "type": "paraphrase", "question": "发送方发数据太快怕把对方缓冲区撑爆，这个限制是由 TCP 的什么机制控制的？", "gold_docs": ["net/tcp-reliability.md"], "reference": "流量控制，由接收方通告窗口字段，发送窗口取拥塞窗口和接收窗口的较小值。"}
+{"id": 62, "type": "paraphrase", "question": "浏览器怎么确认一个网站的身份是真实的，后续通信又是怎样加密的？", "gold_docs": ["net/http-https.md"], "reference": "校验 CA 签发的数字证书；非对称加密协商会话密钥，之后用对称加密通信。"}
+{"id": 63, "type": "paraphrase", "question": "操作系统在每次分配资源前先模拟一遍，看进程能不能都顺利结束，这是什么算法？", "gold_docs": ["os/deadlock.md"], "reference": "银行家算法，寻找安全序列，找不到就拒绝这次分配。"}
+{"id": 64, "type": "paraphrase", "question": "内存已经占满要换出页面时，把最远将来才会用到的页换出去，这个算法现实里能实现吗？", "gold_docs": ["os/memory.md"], "reference": "这是最佳置换 OPT，需要预知未来访问序列，无法实现，只作性能基准。"}
+{"id": 65, "type": "paraphrase", "question": "删掉原文件后，为什么有的名字还能打开同一份数据，有的就打不开了？", "gold_docs": ["os/io-fs.md"], "reference": "硬链接指向同一 inode 仍然有效；软链接存的是路径字符串，原文件删除后失效。"}
+{"id": 66, "type": "paraphrase", "question": "JVM 里方法执行时保存局部变量和返回地址的那块区域叫什么，它属于线程私有吗？", "gold_docs": ["java/jvm-memory.md"], "reference": "虚拟机栈，每个方法调用创建栈帧，属于线程私有区域。"}
+{"id": 67, "type": "paraphrase", "question": "从一组根对象出发沿着引用链向下找，找不到的对象就可以回收，这种判断方法叫什么？", "gold_docs": ["java/gc.md"], "reference": "可达性分析，以 GC Roots 为起点，不可达的对象可被回收。"}
+{"id": 68, "type": "paraphrase", "question": "多个线程用 CAS 同时改同一个计数器会有性能瓶颈，JDK 8 提供了哪个类分段累加来缓解？", "gold_docs": ["java/concurrency.md"], "reference": "LongAdder，用分段累加降低竞争。"}
+{"id": 69, "type": "paraphrase", "question": "日志和事务这类公共逻辑是怎么在不改业务代码的情况下织进方法里的，底层靠什么技术？", "gold_docs": ["java/spring-ioc-aop.md"], "reference": "Spring AOP，底层是 JDK 动态代理或 CGLIB 动态代理。"}
+{"id": 70, "type": "paraphrase", "question": "父元素里的浮动子元素导致父元素高度塌陷，可以用什么机制解决？", "gold_docs": ["web/css-layout.md"], "reference": "触发父元素 BFC，如 overflow 非 visible、display: flow-root，或用 clear 清除浮动。"}
+{"id": 71, "type": "paraphrase", "question": "为什么 Promise 的 then 回调会排在 setTimeout 的回调前面执行？", "gold_docs": ["web/event-loop.md"], "reference": "then 属于微任务，每个宏任务结束后会先清空所有微任务，再取下一个宏任务（setTimeout 是宏任务）。"}
+{"id": 72, "type": "paraphrase", "question": "Vue 重新渲染时为什么只更新变化的那部分页面，而不是整棵页面重画？", "gold_docs": ["web/vue-fundamentals.md"], "reference": "虚拟 DOM 用 JS 对象描述真实 DOM，数据变化后 diff 对比新旧虚拟树，只把差异更新到真实 DOM。"}
+{"id": 73, "type": "paraphrase", "question": "大模型回答私有资料问题时容易胡编，怎么让它先查资料再回答并标出出处？", "gold_docs": ["ai/rag-embedding.md"], "reference": "用检索增强生成 RAG，先检索相关片段作为上下文，提示词要求只依据资料作答并标注引用编号。"}
+{"id": 74, "type": "paraphrase", "question": "怎样让模型做数学题时先写出中间推理过程，而不是直接甩出一个答案？", "gold_docs": ["ai/llm-prompt.md"], "reference": "思维链提示词，要求模型一步一步思考、分步写出推理过程再给结论。"}
