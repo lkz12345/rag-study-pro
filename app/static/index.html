@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>进阶版 RAG 学习助手</title>
+<script src="/static/vendor/vue.global.prod.js"></script>
+<style>
+  :root {
+    --bg: #f5f7fb; --panel: #ffffff; --line: #e4e8f1; --text: #1f2937; --muted: #6b7280;
+    --brand: #4f46e5; --brand-soft: #eef2ff; --teal: #0f766e; --amber: #b45309; --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { background: var(--panel); border-bottom: 1px solid var(--line); padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; position: sticky; top: 0; z-index: 10; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .badge { background: #f1f5f9; border-radius: 999px; padding: 3px 9px; }
+  .badge.green { background: #e8f7f1; color: var(--teal); }
+  .badge.amber { background: #fff7e6; color: var(--amber); }
+  .spacer { flex: 1; }
+  .btn { border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 8px;
+    padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  .btn:hover { border-color: var(--brand); color: var(--brand); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:disabled { opacity: .55; cursor: not-allowed; }
+  .layout { max-width: 1080px; margin: 0 auto; padding: 14px 16px 28px; }
+  .settings { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 13px; }
+  .settings label { display: inline-flex; align-items: center; gap: 5px; color: #374151; white-space: nowrap; }
+  select { border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font-size: 13px; background: #fff; }
+  .settings .hint { color: var(--muted); font-size: 12px; }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  .chip { border: 1px dashed #c7d2fe; background: #f8faff; color: #3730a3; border-radius: 999px;
+    padding: 5px 11px; font-size: 12.5px; cursor: pointer; }
+  .chip:hover { background: var(--brand-soft); }
+  .chat { margin-top: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { display: flex; gap: 10px; }
+  .msg.user { justify-content: flex-end; }
+  .avatar { width: 32px; height: 32px; border-radius: 10px; background: var(--brand-soft); color: var(--brand);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; }
+  .bubble { max-width: 86%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 14.5px; line-height: 1.7; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
+  .msg.user .bubble { background: #4338ca; border-color: #4338ca; color: #fff; white-space: pre-wrap; }
+  .answer { white-space: pre-wrap; word-break: break-word; }
+  .answer.pending:empty::after { content: "检索与生成中…"; color: var(--muted); }
+  .rewrite { background: #f8faff; border: 1px solid #dbe4ff; border-radius: 8px; padding: 8px 10px;
+    margin-bottom: 10px; font-size: 12.5px; color: #3730a3; }
+  .variants { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .variant { background: #eef2ff; color: #4338ca; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; }
+  details.src { border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: #fbfcff; }
+  details.src summary { cursor: pointer; padding: 7px 10px; font-size: 12.5px; color: #334155; }
+  details.src .body { padding: 0 10px 10px; font-size: 12.5px; color: #475569; line-height: 1.65; white-space: pre-wrap; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; margin-right: 5px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px;
+    font-size: 11.5px; color: #475569; }
+  .stat.hit { background: #ecfdf5; border-color: #a7f3d0; color: var(--teal); }
+  .fb { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .fb button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 13px; }
+  .fb button.on { border-color: var(--brand); background: var(--brand-soft); }
+  .composer { position: sticky; bottom: 0; background: linear-gradient(180deg, rgba(245,247,251,0), var(--bg) 22%);
+    padding: 14px 0 4px; display: flex; gap: 8px; align-items: flex-end; }
+  textarea { flex: 1; resize: none; min-height: 44px; max-height: 130px; border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 12px; font-size: 14px; font-family: inherit; background: #fff; outline: none; }
+  textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+  .empty { text-align: center; color: var(--muted); padding: 38px 10px 26px; font-size: 14px; line-height: 1.8; }
+  .toast { position: fixed; right: 18px; bottom: 90px; background: #111827; color: #fff; font-size: 12.5px;
+    padding: 8px 12px; border-radius: 8px; opacity: .92; z-index: 30; }
+  @media (max-width: 640px) {
+    .bubble { max-width: 94%; }
+    .settings { font-size: 12.5px; }
+    h1 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>进阶版 RAG 学习助手</h1>
+    <div class="badges">
+      <span class="badge">{{ health.docs ?? '-' }} 篇笔记</span>
+      <span class="badge">{{ health.parents ?? '-' }} 父块 / {{ health.children ?? '-' }} 子块</span>
+      <span class="badge" :class="health.llm_enabled ? 'green' : 'amber'">
+        {{ health.llm_enabled ? ('LLM: ' + health.llm_model) : '离线抽取演示模式' }}
+      </span>
+      <span class="badge" v-if="sessionId">会话 {{ sessionId.slice(0, 6) }}</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" @click="newSession">新会话</button>
+  </header>
+
+  <main class="layout">
+    <section class="settings">
+      <label>检索模式
+        <select v-model="cfg.mode">
+          <option value="hybrid">混合检索 hybrid</option>
+          <option value="dense">向量 dense</option>
+          <option value="bm25">BM25</option>
+        </select>
+      </label>
+      <label>学科
+        <select v-model="cfg.subject">
+          <option value="all">全部</option>
+          <option v-for="s in subjects" :key="s" :value="s">{{ subjectName(s) }} ({{ s }})</option>
+        </select>
+      </label>
+      <label>上下文数
+        <select v-model.number="cfg.top_n">
+          <option :value="2">2</option><option :value="3">3</option><option :value="4">4</option><option :value="6">6</option>
+        </select>
+      </label>
+      <label><input type="checkbox" v-model="cfg.use_rewrite" />多轮改写</label>
+      <label><input type="checkbox" v-model="cfg.use_multi_query" />多查询扩展</label>
+      <label><input type="checkbox" v-model="cfg.use_rerank" />重排</label>
+      <label><input type="checkbox" v-model="cfg.use_parent" />父块扩展</label>
+      <label><input type="checkbox" v-model="cfg.use_compress" />上下文压缩</label>
+      <label><input type="checkbox" v-model="cfg.use_mmr" />MMR 多样性</label>
+      <span class="hint">可逐项开关做消融对比</span>
+    </section>
+
+    <div class="samples">
+      <span class="chip" v-for="q in samples" :key="q" @click="send(q)">{{ q }}</span>
+      <span class="chip" @click="demoMultiTurn">▶ 多轮追问演示（2 问）</span>
+    </div>
+
+    <section class="chat">
+      <div class="empty" v-if="messages.length === 0">
+        试试直接点上面的问题，或者手动追问：<br />
+        “TCP 收到三个重复的 ACK 会发生什么？” → 接着问 “那如果是超时重传，窗口和阈值又怎么变？”
+      </div>
+
+      <div class="msg" v-for="(m, idx) in messages" :key="idx" :class="m.role">
+        <div class="avatar" v-if="m.role === 'assistant'">AI</div>
+        <div class="bubble" v-if="m.role === 'assistant'">
+          <div class="rewrite" v-if="m.rewritten">
+            <b>已结合上文改写：</b>{{ m.rewritten }}
+            <div class="variants" v-if="m.variants && m.variants.length > 1">
+              <span class="variant" v-for="(v, vi) in m.variants" :key="vi" :title="v.text">
+                {{ v.kind }}: {{ v.text.length > 28 ? v.text.slice(0, 28) + '…' : v.text }}
+              </span>
+            </div>
+          </div>
+          <div class="answer" :class="{ pending: m.pending && !m.content }">{{ m.content }}</div>
+          <div v-if="m.error" style="color: var(--red); font-size: 13px; margin-top: 6px;">{{ m.error }}</div>
+
+          <template v-if="m.sources && m.sources.length">
+            <details class="src" v-for="(s, si) in m.sources" :key="si" :open="si === 0 && m.showSources">
+              <summary><span class="dot"></span>[{{ si + 1 }}] {{ s.title }} · {{ s.section }}
+                <span style="color:#94a3b8">（{{ s.doc_id }}，score={{ s.score }}，{{ s.text.length }} 字）</span>
+              </summary>
+              <div class="body">{{ s.text }}</div>
+            </details>
+          </template>
+
+          <div class="stats" v-if="m.stats">
+            <span class="stat">候选 {{ m.stats.candidates ?? '-' }}</span>
+            <span class="stat">改写 {{ m.stats.rewrite_ms }}ms</span>
+            <span class="stat">召回 {{ m.stats.retrieve_ms }}ms</span>
+            <span class="stat">重排 {{ m.stats.rerank_ms }}ms</span>
+            <span class="stat">压缩 {{ m.stats.compress_ms }}ms</span>
+            <span class="stat" v-if="m.stats.chars_before">上下文 {{ m.stats.chars_before }}→{{ m.stats.chars_after }} 字（省 {{ m.stats.saved_pct }}%）</span>
+            <span class="stat">生成 {{ m.stats.generate_ms ?? '-' }}ms</span>
+            <span class="stat hit" v-if="m.stats.cache_hit">缓存命中</span>
+          </div>
+
+          <div class="fb" v-if="m.requestId && !m.pending">
+            <span>这个回答有帮助吗？</span>
+            <button :class="{ on: m.rating === 1 }" @click="rate(m, 1)">👍</button>
+            <button :class="{ on: m.rating === -1 }" @click="rate(m, -1)">👎</button>
+            <span v-if="m.feedbackMsg">{{ m.feedbackMsg }}</span>
+          </div>
+        </div>
+        <div class="bubble" v-if="m.role === 'user'">{{ m.content }}</div>
+        <div class="avatar" v-if="m.role === 'user'">我</div>
+      </div>
+    </section>
+
+    <div class="composer">
+      <textarea v-model="input" rows="1" placeholder="输入问题，回车发送，Shift+Enter 换行（会记住本会话上下文）"
+        @keydown.enter.exact.prevent="send()" :disabled="loading"></textarea>
+      <button class="btn primary" @click="send()" :disabled="loading || !input.trim()">{{ loading ? '思考中…' : '发送' }}</button>
+    </div>
+  </main>
+
+  <div class="toast" v-if="toast">{{ toast }}</div>
+</div>
+
+<script>
+const { createApp, reactive, ref, onMounted, nextTick } = Vue;
+
+createApp({
+  setup() {
+    const health = ref({});
+    const subjects = ref([]);
+    const sessionId = ref('');
+    const messages = ref([]);
+    const input = ref('');
+    const loading = ref(false);
+    const toast = ref('');
+    const cfg = reactive({
+      mode: 'hybrid', subject: 'all', top_n: 4,
+      use_rewrite: true, use_multi_query: true, use_rerank: true,
+      use_parent: true, use_compress: true, use_mmr: true
+    });
+    const samples = [
+      'TCP 为什么是三次握手而不是两次？',
+      'MVCC 的 ReadView 可见性怎么判断？',
+      'HashMap 链表什么时候转红黑树？',
+      'Vue 3 的响应式从 defineProperty 改成了什么？',
+      '怎样让模型做数学题时先写推理过程？'
+    ];
+    const subjectNames = { ai: '人工智能', co: '计组', db: '数据库', ds: '数据结构', java: 'Java', net: '计网', os: '操作系统', se: '软工', web: 'Web' };
+    function subjectName(s) { return subjectNames[s] || s; }
+    function newSid() { return Math.random().toString(16).slice(2, 10) + Date.now().toString(16).slice(-4); }
+    let toastTimer = null;
+    function showToast(t) {
+      toast.value = t;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.value = ''; }, 1800);
+    }
+
+    async function loadHealth() {
+      try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        health.value = d;
+        subjects.value = d.subjects || [];
+      } catch (e) { /* ignore */ }
+    }
+
+    function newSession() {
+      sessionId.value = newSid();
+      messages.value = [];
+      showToast('已开始新会话');
+    }
+
+    async function send(text) {
+      const q = (text !== undefined ? text : input.value).trim();
+      if (!q || loading.value) return;
+      if (text === undefined) input.value = '';
+      if (!sessionId.value) sessionId.value = newSid();
+      messages.value.push({ role: 'user', content: q });
+      const assistant = reactive({
+        role: 'assistant', content: '', pending: true, sources: [], stats: null,
+        rewritten: '', variants: [], requestId: '', rating: 0, feedbackMsg: '', error: '', showSources: false
+      });
+      messages.value.push(assistant);
+      await nextTick();
+      loading.value = true;
+      try {
+        const resp = await fetch('/api/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q, session_id: sessionId.value, ...cfg })
+        });
+        if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buf = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const blocks = buf.split('\n\n');
+          buf = blocks.pop();
+          for (const block of blocks) {
+            const line = block.split('\n').find(l => l.startsWith('data: '));
+            if (!line) continue;
+            let ev;
+            try { ev = JSON.parse(line.slice(6)); } catch (e) { continue; }
+            if (ev.type === 'start') {
+              assistant.requestId = ev.request_id;
+              if (ev.session_id) sessionId.value = ev.session_id;
+            } else if (ev.type === 'citations') {
+              assistant.sources = ev.sources || [];
+              assistant.stats = ev.stats || null;
+              assistant.rewritten = ev.rewritten_query || '';
+              assistant.variants = ev.variants || [];
+              assistant.requestId = ev.request_id || assistant.requestId;
+            } else if (ev.type === 'token') {
+              assistant.content += ev.text || '';
+            } else if (ev.type === 'done') {
+              assistant.stats = ev.stats || assistant.stats;
+              assistant.pending = false;
+            } else if (ev.type === 'error') {
+              assistant.error = ev.message || '服务出错';
+              assistant.pending = false;
+            }
+          }
+        }
+      } catch (e) {
+        assistant.error = '请求失败：' + e.message;
+      } finally {
+        assistant.pending = false;
+        loading.value = false;
+      }
+    }
+
+    async function demoMultiTurn() {
+      if (loading.value) return;
+      await send('TCP 收到三个重复的 ACK 之后会发生什么？快恢复怎么调整窗口？');
+      await send('那如果是超时重传，窗口和阈值又怎么变？');
+    }
+
+    async function rate(m, val) {
+      if (!m.requestId) return;
+      m.rating = val;
+      try {
+        const r = await fetch('/api/feedback', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ request_id: m.requestId, rating: val })
+        });
+        const d = await r.json();
+        m.feedbackMsg = d.ok ? '已记录，感谢反馈' : (d.message || '记录失败');
+      } catch (e) { m.feedbackMsg = '反馈发送失败'; }
+    }
+
+    onMounted(() => {
+      sessionId.value = newSid();
+      loadHealth();
+    });
+
+    return { health, subjects, sessionId, messages, input, loading, toast, cfg, samples,
+      subjectName, newSession, send, demoMultiTurn, rate };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
