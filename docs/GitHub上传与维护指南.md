@@ -4,7 +4,7 @@
 
 - 仓库地址：**https://github.com/lkz12345/rag-study-pro**（public，默认分支 `main`）
 - 作者已重写为：`李扩治 <236563400+lkz12345@users.noreply.github.com>`（不暴露 QQ 邮箱）
-- 已推送全部代码、测试、98 条评测集、评测结果与文档，共 6 条提交。
+- 已推送全部代码、测试、98 条评测集、评测结果与文档（完整提交历史见仓库 Commits 页）。
 - 第一版仓库仍在：https://github.com/lkz12345/rag-course-assistant
 
 你不需要再做任何上传操作，直接打开上面链接就能看到。下面内容留作以后自己改代码时用。
