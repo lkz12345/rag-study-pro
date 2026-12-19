@@ -1,0 +1,17 @@
+# 环境与密钥
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 索引与运行产物
+.index/
+data/feedback.jsonl
+eval/run.log
+/tmp/
+
+# IDE
+.idea/
+.vscode/
+.pytest_cache/
