@@ -1,0 +1,200 @@
+"""进阶版 RAG 管线：改写 -> 多查询扩展 -> 混合召回 -> 重排 -> MMR -> 父块扩展 -> 上下文压缩。"""
+import copy
+import time
+
+from .cache import LRUCache, make_cache_key
+from .compressor import build_contexts
+from .config import (
+    CACHE_SIZE,
+    RERANK_POOL,
+    TOP_K_EACH,
+    TOP_K_RETRIEVE,
+    TOP_N_RERANK,
+)
+from .generator import stream_answer, stream_extractive
+from .query import expand_queries, resolve_followup
+from .reranker import mmr_select, rerank_all
+from .retriever import Retriever, rrf_fuse
+from .store import VectorIndex, ingest as _ingest
+
+
+class RAGPipeline:
+    def __init__(self, index_dir=None, cache_size: int = CACHE_SIZE):
+        self.index = VectorIndex.load(index_dir)
+        self.retriever = Retriever(self.index)
+        self.cache = LRUCache(cache_size)
+
+    @staticmethod
+    def ingest(raw_dir=None, index_dir=None, incremental: bool = True) -> dict:
+        return _ingest(raw_dir=raw_dir, index_dir=index_dir, incremental=incremental)
+
+    def summary(self) -> dict:
+        return {
+            "docs": len({c.doc_id for c in self.index.children}),
+            "subjects": sorted({c.subject for c in self.index.children}),
+            "parents": len(self.index.parents),
+            "children": len(self.index.children),
+            "dim": int(self.index.vectors.shape[1]) if self.index.vectors.size else 512,
+        }
+
+    def retrieve(
+        self,
+        question: str,
+        history: list[str] | None = None,
+        subject: str | None = None,
+        mode: str = "hybrid",
+        use_rewrite: bool = True,
+        use_multi_query: bool = True,
+        use_rerank: bool = True,
+        use_parent: bool = True,
+        use_compress: bool = True,
+        use_mmr: bool = True,
+        top_n: int = TOP_N_RERANK,
+        top_k: int = TOP_K_RETRIEVE,
+    ) -> tuple[list[dict], dict]:
+        t_all = time.perf_counter()
+        q = question.strip()
+        allowed = self.retriever.allowed_indices(subject)
+
+        t0 = time.perf_counter()
+        standalone = resolve_followup(q, history) if use_rewrite else q
+        rewrite_ms = (time.perf_counter() - t0) * 1000
+        variants = expand_queries(standalone) if (use_multi_query and mode == "hybrid") else [("original", standalone)]
+
+        key = make_cache_key(
+            {
+                "standalone": standalone,
+                "subject": subject or "all",
+                "mode": mode,
+                "use_multi_query": use_multi_query,
+                "use_rerank": use_rerank,
+                "use_parent": use_parent,
+                "use_compress": use_compress,
+                "use_mmr": use_mmr,
+                "top_n": top_n,
+                "top_k": top_k,
+            }
+        )
+        cached = self.cache.get(key)
+        if cached is not None:
+            contexts, stats = copy.deepcopy(cached)
+            stats["cache_hit"] = True
+            stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
+            return contexts, stats
+
+        stats = {
+            "question": q,
+            "standalone": standalone,
+            "rewritten": standalone != q,
+            "history_turns": len(history or []),
+            "variants": [{"kind": k, "text": t} for k, t in variants],
+            "mode": mode,
+            "subject_filter": subject or "all",
+            "use_rewrite": use_rewrite,
+            "use_multi_query": use_multi_query,
+            "use_rerank": use_rerank,
+            "use_parent": use_parent,
+            "use_compress": use_compress,
+            "use_mmr": use_mmr,
+            "rewrite_ms": round(rewrite_ms, 2),
+            "retrieve_ms": 0.0,
+            "rerank_ms": 0.0,
+            "compress_ms": 0.0,
+            "candidates": 0,
+            "rerank_candidates": 0,
+            "cache_hit": False,
+        }
+
+        if allowed is not None and len(allowed) == 0:
+            stats.update(contexts=0, chars_before=0, chars_after=0, compression_ratio=0.0, saved_pct=0.0)
+            stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
+            return [], stats
+
+        t0 = time.perf_counter()
+        score_map: dict[int, float] = {}
+        if mode == "dense":
+            res = self.retriever.dense_search(standalone, k=max(top_k, RERANK_POOL), allowed=allowed)
+            candidates = [i for i, _ in res]
+            score_map = dict(res)
+        elif mode == "bm25":
+            res = self.retriever.bm25_search(standalone, k=max(top_k, RERANK_POOL), allowed=allowed)
+            candidates = [i for i, _ in res]
+            score_map = dict(res)
+        else:
+            # hybrid
+            if use_multi_query:
+                pool_size = max(RERANK_POOL * 2, top_k)
+                candidates, info = self.retriever.multi_query_candidates(
+                    variants, allowed=allowed, k_each=TOP_K_EACH, pool_size=pool_size, original_query=standalone
+                )
+                stats["candidate_info"] = info
+                fb = self.retriever.hybrid_search(standalone, k=max(top_k, RERANK_POOL), allowed=allowed)
+                score_map = dict(fb)
+            else:
+                fb = self.retriever.hybrid_search(standalone, k=max(RERANK_POOL * 2, top_k), allowed=allowed)
+                candidates = [i for i, _ in fb]
+                score_map = dict(fb)
+        retrieve_ms = (time.perf_counter() - t0) * 1000
+        stats["candidates"] = len(candidates)
+
+        t0 = time.perf_counter()
+        if use_rerank and candidates:
+            reranked = rerank_all(standalone, candidates, self.index.children)
+            stats["rerank_candidates"] = len(candidates)
+            ranked = reranked
+        else:
+            ranked = sorted(((i, score_map.get(i, 0.0)) for i in candidates), key=lambda x: (-x[1], x[0]))
+        rerank_ms = (time.perf_counter() - t0) * 1000 if use_rerank else 0.0
+
+        # 选择最终进入上下文的片段：MMR 在前 top_n*2 中做相关性/多样性折中
+        if use_mmr and len(ranked) > 1:
+            head = ranked[: max(top_n * 2, top_n)]
+            chosen = mmr_select(head, self.index.vectors, top_n=top_n)
+            score_lookup = dict(ranked)
+            selected_scores = [(i, score_lookup.get(i, 0.0)) for i in chosen]
+        else:
+            selected_scores = ranked[:top_n]
+
+        t0 = time.perf_counter()
+        contexts, comp_stats = build_contexts(
+            selected_scores, self.index, standalone, use_parent=use_parent, use_compress=use_compress
+        )
+        compress_ms = (time.perf_counter() - t0) * 1000
+
+        stats.update(
+            retrieve_ms=round(retrieve_ms, 2),
+            rerank_ms=round(rerank_ms, 2),
+            compress_ms=round(compress_ms, 2),
+        )
+        stats.update(comp_stats)
+        stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
+        self.cache.put(key, (copy.deepcopy(contexts), copy.deepcopy(stats)))
+        return contexts, stats
+
+    def answer(
+        self,
+        question: str,
+        history: list[str] | None = None,
+        **retrieve_kwargs,
+    ):
+        """流式事件生成器：citations -> token* -> done。"""
+        t_all = time.perf_counter()
+        contexts, stats = self.retrieve(question, history=history, **retrieve_kwargs)
+        yield {
+            "type": "citations",
+            "sources": contexts,
+            "stats": stats,
+            "rewritten_query": stats["standalone"] if stats.get("rewritten") else "",
+            "variants": stats.get("variants", []),
+        }
+        t0 = time.perf_counter()
+        try:
+            for tok in stream_answer(question.strip(), contexts, stats.get("standalone")):
+                yield {"type": "token", "text": tok}
+        except Exception as exc:  # 模型接口失败时回退离线摘要，保证服务可用
+            yield {"type": "token", "text": f"\n\n【模型接口调用失败（{type(exc).__name__}），已切换离线摘要】\n"}
+            for tok in stream_extractive(stats.get("standalone") or question.strip(), contexts):
+                yield {"type": "token", "text": tok}
+        stats["generate_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+        stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
+        yield {"type": "done", "stats": stats}
