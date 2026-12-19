@@ -93,6 +93,9 @@ def test_followup_rewrite_and_queries():
     rewritten = resolve_followup("那它多久生成一次？", ["MVCC 里的 ReadView 包含什么？"])
     assert rewritten == "MVCC 里的 ReadView 包含什么？ 那它多久生成一次？"
     assert resolve_followup("那如果是超时重传呢？", ["快恢复怎么调整窗口？"]).startswith("快恢复")
+    # 重复提交同一追问不应重复拼接（服务端历史保存的是改写后的完整问题）
+    once = "MVCC 里的 ReadView 包含什么？ 那它多久生成一次？"
+    assert resolve_followup("那它多久生成一次？", [once]) == once
     vs = expand_queries("TCP 为什么三次握手，而不是两次？")
     kinds = [k for k, _ in vs]
     assert kinds[0] == "original" and "keywords" in kinds and "lexicon" in kinds

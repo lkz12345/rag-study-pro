@@ -50,6 +50,9 @@ def resolve_followup(question: str, history=None) -> str:
     if not prev or not is_followup(q):
         return q
     last = prev[-1]
+    # 同一追问被重复提交时，历史里已经包含它，直接复用避免重复拼接、保证缓存命中
+    if last == q or last.endswith(" " + q):
+        return last
     # 问题过长时只保留上一轮问题，全量拼接也控制在 240 字以内
     combined = f"{last} {q}".strip()
     if len(combined) > 240:
