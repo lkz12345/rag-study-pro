@@ -177,6 +177,7 @@
 - 新增精确小节标题注入：问题字面包含某 `##` 小节标题时，重排后把该小节父块强制放到候选与上下文最前（仍遵守 subject 过滤与 top-N 上限）；在线 `RAGPipeline` 与离线 `eval/run_eval.py` 共用 `src/ragpro/heading.py`。
 - 新增 `eval/run_answer_eval.py` 答案级评测：拒答率/误拒率、引用编号有效率、引用句与来源的字符二元组重合（代理指标）、来源命中、TTFT、估算 tokens，配置真实 `LLM_API_KEY` 后加 `--judge` 可让 LLM 按 1~5 分评忠实度/引用准确率/正确性。
 - **真实 DeepSeek 抽样结果（120 条 = 40 无答案 + 80 分层有答案，deepseek-chat 流式生成 + LLM 评委）**：无答案题完全拒答率 **100%**（28 条阈值 + 12 条 LLM 按提示词拒答）；有答案题完全误拒 **0.0%**（0/80，另有 2 条先答一半再声明资料不足），严格作答率 97.5%（78/80）；引用编号有效率 100%，引用句字符二元组支撑率 85.0%（80 条有答案题，代理指标），来源命中 100%；LLM 评委（80 条未完全拒答有答案题）忠实度 4.98 / 引用准确 5.00 / 正确性 4.86（评委偏宽大，仅作参考）；到首 token 平均 3.00s（主要是本地检索+重排约 2.6s），生成阶段平均约 0.82s/条（有答案题），估算 tokens 约 158/条（有答案题）。
+- 40 条逐条抽检（AI 辅助复核）：32 条有答案题 + 8 条无答案题，事实错误 0、引用编号错配 0、无依据编造 0；8/8 无答案题正确拒答；有答案题 28 条直接通过、1 条轻微漏项（id=42 未列饿汉式）、2 条按资料正确部分拒答（id=25/294 参考超语料）、1 条有范围保留（id=302 资料未展开全连接层对比）。记录见 `docs/真实评测答案抽检记录-40条.md`；仍属 AI 辅助复核，不等同独立真人盲审。
 - 失败复核：上一轮 3 条完全误拒已修复——id=62 阈值从 0.25 降到 0.20 后正常作答；id=145「并发问题」、id=196「拥塞控制」由小节标题精确注入修复。剩余 2 条部分拒答（id=25、294）核对原始笔记后确认是**参考答案超出语料**（`os/memory.md` 只写 FIFO 会 Belady 但不解释原因；`os/schedule.md` 没写时间片用完如何触发切换），模型如实说资料不足是正确行为，不迁就评测改语料。离线基线保留在 `eval/results/answer_eval.offline.*`；全量 342 条真实生成尚未跑，120 条是分层抽样。
 
 ### 2. 新增可讲的“翻车与取舍”
@@ -189,4 +190,4 @@
 
 ### 3. 这轮新增文件
 
-`scripts/expand_qa.py`、`eval/calibrate_abstain.py`、`eval/run_answer_eval.py`、`docs/评测扩展与拒答标定说明.md`、`eval/results/answer_eval.{jsonl,csv,md}`、`eval/results/abstain_scores.jsonl`、`eval/results/llm_smoke_mock.txt`。
+`scripts/expand_qa.py`、`eval/calibrate_abstain.py`、`eval/run_answer_eval.py`、`docs/评测扩展与拒答标定说明.md`、`docs/真实评测答案抽检记录-40条.md`、`eval/results/answer_eval.{jsonl,csv,md}`、`eval/results/answer_audit_40.jsonl`、`eval/results/abstain_scores.jsonl`、`eval/results/llm_smoke_mock.txt`。
