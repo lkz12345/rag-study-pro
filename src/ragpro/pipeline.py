@@ -5,6 +5,7 @@ import time
 from .cache import LRUCache, make_cache_key
 from .compressor import build_contexts
 from .config import (
+    ABSTAIN_MIN_SCORE,
     CACHE_SIZE,
     RERANK_POOL,
     TOP_K_EACH,
@@ -23,6 +24,10 @@ class RAGPipeline:
         self.index = VectorIndex.load(index_dir)
         self.retriever = Retriever(self.index)
         self.cache = LRUCache(cache_size)
+        # 小节标题/文档标题与用户问题完全字面匹配时，视为强相关信号，不参与低置信拒答
+        terms = {x.section.strip().lower() for x in self.index.parents}
+        terms |= {x.title.strip().lower() for x in self.index.parents}
+        self._heading_terms = sorted((t for t in terms if len(t) >= 2), key=len, reverse=True)
 
     @staticmethod
     def ingest(raw_dir=None, index_dir=None, incremental: bool = True) -> dict:
@@ -106,7 +111,10 @@ class RAGPipeline:
         }
 
         if allowed is not None and len(allowed) == 0:
-            stats.update(contexts=0, chars_before=0, chars_after=0, compression_ratio=0.0, saved_pct=0.0)
+            stats.update(
+                contexts=0, chars_before=0, chars_after=0, compression_ratio=0.0, saved_pct=0.0,
+                top_score=0.0, abstain=bool(ABSTAIN_MIN_SCORE > 0),
+            )
             stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
             return [], stats
 
@@ -145,6 +153,12 @@ class RAGPipeline:
         else:
             ranked = sorted(((i, score_map.get(i, 0.0)) for i in candidates), key=lambda x: (-x[1], x[0]))
         rerank_ms = (time.perf_counter() - t0) * 1000 if use_rerank else 0.0
+        top_score = float(ranked[0][1]) if ranked else 0.0
+        heading_hit = any(t in standalone.lower() for t in self._heading_terms)
+        abstain = bool(
+            use_rerank and ABSTAIN_MIN_SCORE > 0 and top_score < ABSTAIN_MIN_SCORE and not heading_hit
+        )
+        stats["heading_hit"] = heading_hit
 
         # 选择最终进入上下文的片段：MMR 在前 top_n*2 中做相关性/多样性折中
         if use_mmr and len(ranked) > 1:
@@ -167,6 +181,8 @@ class RAGPipeline:
             compress_ms=round(compress_ms, 2),
         )
         stats.update(comp_stats)
+        stats["top_score"] = round(top_score, 4)
+        stats["abstain"] = abstain
         stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
         self.cache.put(key, (copy.deepcopy(contexts), copy.deepcopy(stats)))
         return contexts, stats
@@ -182,19 +198,24 @@ class RAGPipeline:
         contexts, stats = self.retrieve(question, history=history, **retrieve_kwargs)
         yield {
             "type": "citations",
-            "sources": contexts,
+            # 拒答时不展示低相关来源，避免 UI 用无关卡片误导用户
+            "sources": [] if stats.get("abstain") else contexts,
             "stats": stats,
             "rewritten_query": stats["standalone"] if stats.get("rewritten") else "",
             "variants": stats.get("variants", []),
         }
         t0 = time.perf_counter()
-        try:
-            for tok in stream_answer(question.strip(), contexts, stats.get("standalone")):
-                yield {"type": "token", "text": tok}
-        except Exception as exc:  # 模型接口失败时回退离线摘要，保证服务可用
-            yield {"type": "token", "text": f"\n\n【模型接口调用失败（{type(exc).__name__}），已切换离线摘要】\n"}
-            for tok in stream_extractive(stats.get("standalone") or question.strip(), contexts):
-                yield {"type": "token", "text": tok}
+        if stats.get("abstain"):
+            # 检索最高相关性低于标定阈值：直接拒答，不把不可靠片段交给模型编答案
+            yield {"type": "token", "text": "根据现有资料无法回答。"}
+        else:
+            try:
+                for tok in stream_answer(question.strip(), contexts, stats.get("standalone")):
+                    yield {"type": "token", "text": tok}
+            except Exception as exc:  # 模型接口失败时回退离线摘要，保证服务可用
+                yield {"type": "token", "text": f"\n\n【模型接口调用失败（{type(exc).__name__}），已切换离线摘要】\n"}
+                for tok in stream_extractive(stats.get("standalone") or question.strip(), contexts):
+                    yield {"type": "token", "text": tok}
         stats["generate_ms"] = round((time.perf_counter() - t0) * 1000, 2)
         stats["total_ms"] = round((time.perf_counter() - t_all) * 1000, 2)
         yield {"type": "done", "stats": stats}

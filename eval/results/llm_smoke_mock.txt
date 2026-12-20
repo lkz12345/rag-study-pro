@@ -1,0 +1,11 @@
+# 本地 mock OpenAI 兼容接口联调记录（不是真实大模型结果）
+# 目的：验证 LLM_BASE_URL / LLM_API_KEY 生效、/chat/completions 流式 SSE 解析、[1] 引用保留、CLI 输出。
+# 未配置真实 LLM_API_KEY，因此仓库不包含真实模型生成质量结论。
+
+[1] net/tcp-handshake.md § 三次握手  score=0.9994  chars=201
+[2] net/tcp-handshake.md § 四次挥手  score=0.9666  chars=173
+[3] net/tcp-handshake.md § 为什么 TIME_WAIT 要等 2MSL  score=0.9201  chars=151
+------------------------------------------------------------
+【MOCK】TCP 三次握手用于同步序列号并防止失效连接请求。[1]
+
+(改写 0.01ms / 召回 1178.82ms / 重排 10604.65ms / 压缩 0.1ms / 生成 36.57ms | 候选 8 | 上下文 525→525 字 | 缓存 未命中)

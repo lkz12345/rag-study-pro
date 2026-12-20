@@ -277,3 +277,63 @@ def test_server_sse_chat_followup_and_feedback(tmp_path):
     finally:
         config.FEEDBACK_PATH = old_path
         server.SESSIONS.clear()
+
+def test_stream_llm_parses_openai_compatible_sse(monkeypatch):
+    from ragpro import generator
+
+    seen = {}
+
+    class FakeResp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def raise_for_status(self):
+            return None
+
+        def iter_lines(self):
+            return iter([
+                'data: {"choices":[{"delta":{"content":"你好"}}]}',
+                'data: {"choices":[{"delta":{"content":"，RAG"}}]}',
+                "data: [DONE]",
+            ])
+
+    def fake_stream(method, url, headers=None, json=None, timeout=None):
+        seen.update(url=url, headers=headers, json=json)
+        return FakeResp()
+
+    monkeypatch.setattr(generator, "LLM_API_KEY", "test-key")
+    monkeypatch.setattr(generator.httpx, "stream", fake_stream)
+    out = "".join(generator.stream_llm([{"role": "user", "content": "hi"}]))
+    assert out == "你好，RAG"
+    assert seen["url"].endswith("/chat/completions")
+    assert seen["headers"]["Authorization"] == "Bearer test-key"
+    assert seen["json"]["stream"] is True
+
+
+def test_low_confidence_abstain_skips_generation(tmp_path, monkeypatch):
+    from ragpro import pipeline as pl
+
+    idx = _mini_index()
+    idx.save(tmp_path / "idx")
+    monkeypatch.setattr(pl, "ABSTAIN_MIN_SCORE", 0.8)
+    monkeypatch.setattr(pl, "rerank_all", lambda q, cands, children: [(cands[0], 0.1)])
+    p = pl.RAGPipeline(index_dir=tmp_path / "idx")
+    kw = dict(mode="bm25", use_rewrite=False, use_multi_query=False, use_rerank=True, use_mmr=False, top_n=1)
+    _, st = p.retrieve("流量控制字段由谁通告？", **kw)
+    assert st["abstain"] is True and st["top_score"] == 0.1
+
+    def boom(*a, **k):
+        raise AssertionError("低置信拒答不应调用生成模型")
+
+    monkeypatch.setattr(pl, "stream_answer", boom)
+    events = list(p.answer("流量控制字段由谁通告？", **kw))
+    text = "".join(e["text"] for e in events if e["type"] == "token")
+    assert "根据现有资料无法回答" in text
+
+    monkeypatch.setattr(pl, "ABSTAIN_MIN_SCORE", 0.0)
+    p2 = pl.RAGPipeline(index_dir=tmp_path / "idx")
+    _, st2 = p2.retrieve("流量控制字段由谁通告？", **kw)
+    assert st2["abstain"] is False

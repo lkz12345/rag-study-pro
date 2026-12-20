@@ -161,3 +161,29 @@
 - 不要把离线抽取摘要说成大模型生成；`LLM_API_KEY` 为空时页面上会显示“离线抽取演示模式”。
 - 不要编造“用户量、QPS、线上准确率”；数字只讲评测集里真实跑出来的。
 - 简历上的项目链接和仓库要保持公开可访问：`https://github.com/lkz12345/rag-study-pro`。
+
+---
+
+## 十、第二轮改进（评测扩展 342 条 + 拒答 + 答案级评测）
+
+这一段是后续补的，面试时按“我发现 98 条评测集太小、也没有拒答和答案级指标，所以做了第二轮”来讲，不要和前面的 98 条口径混在一起。
+
+### 1. 做了什么
+
+- 评测集从 98 条扩到 **342 条**：核心 98（53 standard + 21 paraphrase + 24 followup）+ 144 条按 `##` 小节标题自动生成的 section 题 + 48 条文档综述 docsum + 12 条手工跨文档 multihop + **40 条手工无答案题**（资料库没写、gold_docs=[]，应拒答）。自动生成的 192 条没有人工复核，汇报时要主动说明。
+- 检索评测主表按 302 条可检索题重跑：advanced Hit@1 96.4% / Hit@3 99.7% / MRR 0.979 / nDCG 0.984，平均 2687.8ms；BM25 95.0% / 0.970 / 1.9ms；核心 98 条仍是 95.9% / 0.980 / 0.985（口径没变）。
+- followup 24 条结论没变：hybrid RRF 83.3% → 仅改写 + RRF 100.0% → advanced 95.8%；重排的负收益仍然保留。
+- 新增低置信拒答：reranker top_score 低于阈值且问题没有字面命中任何小节/文档标题时，直接回“根据现有资料无法回答。”并隐藏来源。阈值用 `eval/calibrate_abstain.py` 在 40 条无答案 + 60 条分层有答案上标定，默认 **0.25**：标定样本有答案题 60/60 作答、无答案题 29/40 拒答（TNR 72.5%）。调到 0.58 可以到 TNR 95%，但会误拒约 13% 有答案题，所以没选。
+- 新增 `eval/run_answer_eval.py` 答案级评测：拒答率/误拒率、引用编号有效率、引用句与来源的字符二元组重合（代理指标）、来源命中、TTFT、估算 tokens，配置真实 `LLM_API_KEY` 后加 `--judge` 可让 LLM 按 1~5 分评忠实度/引用准确率/正确性。
+- 离线抽样 120 条（40 无答案 + 80 分层有答案）：有答案题误拒 1 条（1.2%），引用有效率 100%，来源命中 97.5%；无答案题拒答率 72.5%；全流程到首 token 平均约 2.8s（主要是本地检索+重排约 2.6s，不是 LLM 首 token）。注意这是未配置 Key 的离线抽取式结果，不能冒充真实大模型效果。
+
+### 2. 新增可讲的“翻车与取舍”
+
+1. 一开始把 `Spring Boot 自动配置`、`Git rebase vs merge` 当成无答案题，结果标定分数异常高（0.986/0.948），回查发现语料里确实有对应笔记（`java/springboot-jpa.md`、`se/process-model.md`），已替换成真正未覆盖的 Terraform/Istio；说明无答案题也要人工核对语料，不能拍脑袋。
+2. 阈值 0.25 在抽样答案评测里仍误拒 1 条 paraphrase（id=62 浏览器 HTTPS 身份验证），因为词面偏离导致 reranker 分 0.210；短标题题（“收集器”“并发问题”）也容易被误拒，所以加了标题字面匹配免拒答。下一步应该加 NLI/LLM verifier 做二阶段，而不是继续调阈值。
+3. 漏拒集中在语料外但术语相近的题（gRPC、Kubernetes、MySQL 分库分表等）；离线抽取式还会硬摘无关句子，说明拒答和真实 LLM 的“资料不足”指令要一起用。
+4. 本机没有真实 `LLM_API_KEY`，所以没有真实大模型答案质量数据；只做了 mock OpenAI SSE 端到端联调（`eval/results/llm_smoke_mock.txt`）和 15 项 pytest。拿到 Key 后要跑 `run_answer_eval.py --judge` 重写第 5 节实测数据，别把 offline_mode=true 的指标写成真实 LLM 指标。
+
+### 3. 这轮新增文件
+
+`scripts/expand_qa.py`、`eval/calibrate_abstain.py`、`eval/run_answer_eval.py`、`docs/评测扩展与拒答标定说明.md`、`eval/results/answer_eval.{jsonl,csv,md}`、`eval/results/abstain_scores.jsonl`、`eval/results/llm_smoke_mock.txt`。

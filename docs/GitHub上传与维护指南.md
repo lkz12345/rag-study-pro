@@ -4,7 +4,7 @@
 
 - 仓库地址：**https://github.com/lkz12345/rag-study-pro**（public，默认分支 `main`）
 - 作者已重写为：`李扩治 <236563400+lkz12345@users.noreply.github.com>`（不暴露 QQ 邮箱）
-- 已推送全部代码、测试、98 条评测集、评测结果与文档（完整提交历史见仓库 Commits 页）。
+- 已推送全部代码、测试、342 条评测集（核心 98 + 扩展 204 + 40 无答案）、拒答与答案级评测脚本、结果与文档（完整提交历史见仓库 Commits 页）。
 - 第一版仓库仍在：https://github.com/lkz12345/rag-course-assistant
 
 你不需要再做任何上传操作，直接打开上面链接就能看到。下面内容留作以后自己改代码时用。
@@ -62,7 +62,7 @@ notepad .env   # 填入 LLM_API_KEY 后保存，重新启动服务
 
 ## 仓库设置（已完成，可检查）
 
-- Description：进阶版课程资料 RAG 问答助手：父子分块 + 增量索引 + 多轮改写 + 多查询扩展 + 重排 + MMR + 上下文压缩 + 多轮 SSE + 98 条评测消融
+- Description：进阶版课程资料 RAG 问答助手：父子分块 + 增量索引 + 多轮改写 + 多查询扩展 + 重排 + MMR + 上下文压缩 + 多轮 SSE + 342 条评测消融 + 低置信拒答
 - Topics：rag, llm, fastapi, vue3, bm25, reranker, bge, query-rewriting, ablation
 - 建议置顶仓库：GitHub 个人主页 → Customize your pins → 勾选 `rag-study-pro` 和 `rag-course-assistant`
 

@@ -243,7 +243,8 @@ def make_chart(agg_by_subset: dict, out_path: Path) -> None:
     axes[0].set_xticks(np.arange(len(MAIN_CONFIGS)))
     axes[0].set_xticklabels(labels1, fontsize=8.5)
     axes[0].set_ylim(0, 1.08)
-    axes[0].set_title("All 98 queries (53 standard + 21 paraphrase + 24 follow-up)")
+    n_all = sum(1 for r in a if r["config"] == MAIN_CONFIGS[0]) and next(r for r in a if r["config"] == MAIN_CONFIGS[0])["n"]
+    axes[0].set_title(f"All {n_all} retrieval queries (7 subsets)")
     axes[0].legend(fontsize=8)
     axes[0].grid(axis="y", alpha=0.25)
 
@@ -259,7 +260,8 @@ def make_chart(agg_by_subset: dict, out_path: Path) -> None:
     axes[1].set_xticks(np.arange(len(follow_cfgs)))
     axes[1].set_xticklabels(labels2, fontsize=8.5)
     axes[1].set_ylim(0, 1.08)
-    axes[1].set_title("Follow-up 24 queries (with conversation history)")
+    n_f = next(r for r in f if r["config"] == "hybrid_rrf")["n"]
+    axes[1].set_title(f"Follow-up {n_f} queries (with conversation history)")
     axes[1].legend(fontsize=8)
     axes[1].grid(axis="y", alpha=0.25)
     fig.tight_layout()
@@ -275,7 +277,9 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    items = [json.loads(l) for l in QA_PATH.read_text(encoding="utf-8").splitlines() if l.strip()]
+    all_items = [json.loads(l) for l in QA_PATH.read_text(encoding="utf-8").splitlines() if l.strip()]
+    n_unanswerable = sum(1 for it in all_items if it.get("type") == "unanswerable")
+    items = [it for it in all_items if it.get("type") != "unanswerable"]
     if args.limit:
         items = items[: args.limit]
     index = VectorIndex.load()
@@ -307,7 +311,7 @@ def main() -> None:
                 )
 
     # ---------- 聚合 ----------
-    subsets = ["all", "standard", "paraphrase", "followup"]
+    subsets = ["all", "standard", "paraphrase", "followup", "section", "docsum", "multihop"]
     aggs_by_subset = {s: [aggregate(rows, s, c) for c in ALL_CONFIGS] for s in subsets}
     flat_aggs = [a for s in subsets for a in aggs_by_subset[s]]
     with (out_dir / "metrics.csv").open("w", newline="", encoding="utf-8") as f:
@@ -341,6 +345,9 @@ def main() -> None:
     table_std = md_table(named_rows([get_agg("standard", c) for c in MAIN_CONFIGS]), [("name", "str")] + main_cols, main_headers)
     table_para = md_table(named_rows([get_agg("paraphrase", c) for c in MAIN_CONFIGS]), [("name", "str")] + main_cols, main_headers)
     table_follow = md_table(named_rows([get_agg("followup", c) for c in MAIN_CONFIGS]), [("name", "str")] + main_cols, main_headers)
+    table_section = md_table(named_rows([get_agg("section", c) for c in MAIN_CONFIGS]), [("name", "str")] + main_cols, main_headers)
+    table_docsum = md_table(named_rows([get_agg("docsum", c) for c in MAIN_CONFIGS]), [("name", "str")] + main_cols, main_headers)
+    table_multihop = md_table(named_rows([get_agg("multihop", c) for c in MAIN_CONFIGS]), [("name", "str")] + main_cols, main_headers)
     ablation_cfgs = ["hybrid_rrf", "hybrid_rrf_rewrite", "hybrid_rerank", "advanced", "advanced_filter"]
     table_ablation_follow = md_table(
         named_rows([get_agg("followup", c) for c in ablation_cfgs]),
@@ -403,7 +410,7 @@ def main() -> None:
 
 - 语料：48 篇课程复习笔记（9 个学科），父块（按 `##` 小节）{len(index.parents)} 个，子块（句子滑窗 ≤180 字 / 40 字重叠）{len(index.children)} 个，向量维度 {index.vectors.shape[1]}，L2 归一化。
 - Embedding：`BAAI/bge-small-zh-v1.5`（fastembed ONNX，CPU）；Reranker：`BAAI/bge-reranker-base`（cross-encoder，CPU）。
-- 评测集：{len(rows)} 条 = standard {sum(1 for r in rows if r['type'] == 'standard')} + paraphrase {sum(1 for r in rows if r['type'] == 'paraphrase')} + followup {sum(1 for r in rows if r['type'] == 'followup')}（followup 带上一轮 `history`，需要结合上下文才能答对）。
+- 评测集：总计 {len(rows) + n_unanswerable} 条 = 可检索题 {len(rows)} 条 + 无答案题 {n_unanswerable} 条（拒答另由 `eval/run_answer_eval.py` 评测）。可检索题构成：standard {sum(1 for r in rows if r['type'] == 'standard')} + paraphrase {sum(1 for r in rows if r['type'] == 'paraphrase')} + followup {sum(1 for r in rows if r['type'] == 'followup')} + section {sum(1 for r in rows if r['type'] == 'section')} + docsum {sum(1 for r in rows if r['type'] == 'docsum')} + multihop {sum(1 for r in rows if r['type'] == 'multihop')}。其中 section/docsum 由脚本按小节标题/文档标题自动生成（尚未人工复核），standard/paraphrase/followup 为原有核心集，multihop 为手工跨文档题。
 - 指标口径：每个配置取 **top-10 子块**，按首次出现顺序去重成文档列表后，计算文档级 Hit@1/3/5/10、Recall@5、MRR@10、nDCG@10（二值相关性）。
 - 耗时：单条查询端到端检索耗时（不含 LLM 生成），2 核 CPU、4GB 内存云主机，模型预热后测量；重排模型是主要耗时来源。
 - 运行配置：多查询每路取 top-{TOP_K_EACH}，RRF k={RRF_K}；advanced 候选池 `RERANK_POOL*2=24` 并强制并入原问题基础候选（保证单轮时与 hybrid+rerank 候选池可比）；MMR λ={MMR_LAMBDA}；上下文 top-{TOP_N_RERANK}、压缩上限 220 字。
@@ -426,6 +433,18 @@ followup（多轮追问，{sum(1 for r in rows if r['type'] == 'followup')} 条�
 
 {table_follow}
 
+section（按小节标题自动生成，{sum(1 for r in rows if r['type'] == 'section')} 条）：
+
+{table_section}
+
+docsum（文档综述自动生成，{sum(1 for r in rows if r['type'] == 'docsum')} 条）：
+
+{table_docsum}
+
+multihop（手工跨文档题，{sum(1 for r in rows if r['type'] == 'multihop')} 条）：
+
+{table_multihop}
+
 P50 / P95 耗时（全部 {len(rows)} 条）：dense {p50p95('dense')}，BM25 {p50p95('bm25')}，hybrid RRF {p50p95('hybrid_rrf')}，hybrid+rerank {p50p95('hybrid_rerank')}，advanced {p50p95('advanced')}。
 
 ## 3. 多轮追问消融实验
@@ -443,7 +462,7 @@ followup {sum(1 for r in rows if r['type'] == 'followup')} 条（重点看“改
 1. **最值钱的组件是指代消解改写。** followup 上，hybrid RRF 从 {f_rrf['hit1'] * 100:.1f}% → {f_rw['hit1'] * 100:.1f}%，MRR {f_rrf['mrr10']:.3f} → {f_rw['mrr10']:.3f}，平均耗时只多约 {f_rw['avg_ms'] - f_rrf['avg_ms']:.1f}ms；推到全部 {len(rows)} 条，Hit@1 从 {get_agg('all', 'hybrid_rrf')['hit1'] * 100:.1f}% → {get_agg('all', 'hybrid_rrf_rewrite')['hit1'] * 100:.1f}%。因为这 24 条追问单独看都缺主语或只剩“它/那如果…”，改写把上一轮问题拼回来，直接决定能不能检索到正确小节。
 2. **重排在原始追问上帮助很小（followup MRR {f_rrf['mrr10']:.3f} → {f_hr['mrr10']:.3f}），在单轮上有小幅提升（全部 Hit@3 {get_agg('all', 'hybrid_rrf')['hit3'] * 100:.1f}% → {hr['hit3'] * 100:.1f}%，MRR {get_agg('all', 'hybrid_rrf')['mrr10']:.3f} → {hr['mrr10']:.3f}），但代价是约 {hr['avg_ms'] / 1000:.1f} 秒/条。** 在这套 48 篇短笔记 + 强 BM25 的语料上，它更像“保险”而不是“发动机”。
 3. **advanced 全量相对 hybrid+rerank（不改写）**：全部 {len(rows)} 条 Hit@1 {(a['hit1'] - hr['hit1']) * 100:+.1f}pp、MRR {a['mrr10'] - hr['mrr10']:+.3f}；followup Hit@1 {(f_adv['hit1'] - f_hr['hit1']) * 100:+.1f}pp、MRR {f_adv['mrr10'] - f_hr['mrr10']:+.3f}；逐条比较 MRR@10 为全量胜 {win} / 平 {tie} / 负 {lose}，追问子集胜 {f_win} / 负 {f_lose}。但注意：followup 上 `hybrid RRF + 改写`（{f_rw['hit1'] * 100:.1f}%）反而比 advanced（{f_adv['hit1'] * 100:.1f}%）多命中，原因是 cross-encoder 在个别“语义相近但非答案”的片段上会翻车（如 id=92 把 `ai/rag-embedding.md` 排在 `ai/llm-prompt.md § 上下文管理与幻觉` 前）。组件不是越多越好，必须做消融、按场景选型。
-4. **学科过滤**：用 gold 学科做 oracle 过滤后结果与 advanced 相同（全量 Hit@1 {get_agg('all', 'advanced_filter')['hit1'] * 100:.1f}%），说明 advanced 前 10 已经是正确学科，也验证了 `allowed_indices` 过滤链路不会破坏结果；线上可用于用户选定学科时缩小范围、避免跨科串台。
+4. **学科过滤**：用 gold 学科做 oracle 过滤后全量 Hit@1 {get_agg('all', 'advanced_filter')['hit1'] * 100:.1f}%（advanced 为 {get_agg('all', 'advanced')['hit1'] * 100:.1f}%，差值 {(get_agg('all', 'advanced_filter')['hit1'] - get_agg('all', 'advanced')['hit1']) * 100:+.1f}pp），仅极少查询靠学科约束纠正；说明 advanced 前 10 基本已在正确学科，瓶颈不是跨科串台。过滤链路本身可用，线上可用于用户选定学科时缩小范围、降低无关上下文，但不是准确率的主要杠杆。
 5. **paraphrase 子集**：BM25 Hit@1 {get_agg('paraphrase', 'bm25')['hit1'] * 100:.1f}% 已经很高（术语重合多），重排把它 MRR {get_agg('paraphrase', 'bm25')['mrr10']:.3f} → {get_agg('paraphrase', 'hybrid_rerank')['mrr10']:.3f}；dense 只有 {get_agg('paraphrase', 'dense')['hit1'] * 100:.1f}%，说明 bge-small-zh 在这种短中文技术笔记上优势有限，不能只靠向量。
 
 ## 4. 上下文组织（父块扩展 + MMR + 句级压缩）
@@ -456,8 +475,8 @@ followup {sum(1 for r in rows if r['type'] == 'followup')} 条（重点看“改
 
 - 重排模型 `bge-reranker-base` 在 2 核 CPU 上单次打分约 2~3 秒，线上通过候选池上限 + LRU 缓存（128 条）控制延迟，但仍不适合高并发实时场景；生产应换 GPU、更小的 reranker / 蒸馏模型，或只重排 top-8。
 - 多轮改写和领域词表扩展是确定性规则实现（不依赖 LLM），对特别口语化、跨领域跳跃的追问召回提升有限；可加一层可选 LLM 改写并做缓存，但会引入 API 延迟与成本。
-- 评测集是自建的 98 条，规模较小，结论只对这套课程笔记语料成立；生成侧（忠实度/答案相关性）未自动评测，后续可接 RAGAS 或人工标注。
-- advanced 在 followup 上比“仅改写 + RRF”少 1 条，后续可考虑 RRF 分与重排分加权融合，或对高分差片段做回退；`advanced + 学科过滤` 没有超过 advanced，说明过滤不是准确率瓶颈，主要价值在缩小范围与可控性。
+- 扩展评测集共 342 条（302 条可检索题 + 40 条无答案题），但其中 192 条 section/docsum 为脚本自动生成、尚未人工复核，核心结论仍应优先看原有 98 条与手工 multihop/无答案题；生成侧（忠实度/答案相关性/拒答）由 `eval/run_answer_eval.py` 评测，需配置 `LLM_API_KEY` 才能跑真实模型生成。
+- advanced 在 followup 上比“仅改写 + RRF”少 1 条，后续可考虑 RRF 分与重排分加权融合，或对高分差片段做回退；`advanced + 学科过滤` 只比 advanced 高 1.3pp（1 条 query），说明学科串台不是主要瓶颈，过滤的主要价值在缩小范围与可控性。
 - 复现：`PYTHONPATH=src python3 eval/run_eval.py`；逐条明细见 `per_query.csv` / `per_query.jsonl`，汇总见 `metrics.csv`，对比图见 `chart.png`。
 """
     (out_dir / "report.md").write_text(report, encoding="utf-8")
@@ -465,9 +484,9 @@ followup {sum(1 for r in rows if r['type'] == 'followup')} 条（重点看“改
     # ---------- 图表 ----------
     make_chart(aggs_by_subset, out_dir / "chart.png")
 
-    print("\n===== ALL 98 =====")
+    print(f"\n===== ALL {len(rows)} =====")
     print(main_table_all)
-    print("\n===== FOLLOWUP 24 (ablation) =====")
+    print(f"\n===== FOLLOWUP {sum(1 for r in rows if r['type'] == 'followup')} (ablation) =====")
     print(table_ablation_follow)
     print(f"\ncontext: {avg_before:.1f} -> {avg_after:.1f} chars (saved {avg_saved:.1f}%)")
     print("wrote:", out_dir / "metrics.csv", out_dir / "report.md", out_dir / "chart.png")

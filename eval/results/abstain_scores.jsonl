@@ -1,0 +1,100 @@
+{"id": 283, "type": "docsum", "kind": "answerable", "question": "《软件过程模型与敏捷开发》这篇笔记主要讲了哪些内容？", "top_score": 0.9944}
+{"id": 250, "type": "docsum", "kind": "answerable", "question": "《指令系统与 CPU 流水线》这篇笔记主要讲了哪些内容？", "top_score": 0.9947}
+{"id": 244, "type": "docsum", "kind": "answerable", "question": "《机器学习基础概念》这篇笔记主要讲了哪些内容？", "top_score": 0.9825}
+{"id": 260, "type": "docsum", "kind": "answerable", "question": "《哈希表与字符串匹配》这篇笔记主要讲了哪些内容？", "top_score": 0.9928}
+{"id": 258, "type": "docsum", "kind": "answerable", "question": "《事务与隔离级别》这篇笔记主要讲了哪些内容？", "top_score": 0.9456}
+{"id": 257, "type": "docsum", "kind": "answerable", "question": "《SQL 连接、聚合与窗口函数》这篇笔记主要讲了哪些内容？", "top_score": 0.9935}
+{"id": 251, "type": "docsum", "kind": "answerable", "question": "《数制与机器数表示》这篇笔记主要讲了哪些内容？", "top_score": 0.9788}
+{"id": 249, "type": "docsum", "kind": "answerable", "question": "《存储层次与 Cache》这篇笔记主要讲了哪些内容？", "top_score": 0.9813}
+{"id": 277, "type": "docsum", "kind": "answerable", "question": "《文件系统与 IO 模型》这篇笔记主要讲了哪些内容？", "top_score": 0.996}
+{"id": 248, "type": "docsum", "kind": "answerable", "question": "《8086 汇编语言基础》这篇笔记主要讲了哪些内容？", "top_score": 0.9733}
+{"id": 93, "type": "followup", "kind": "answerable", "question": "那它的时间复杂度为什么是线性的？", "top_score": 0.9907}
+{"id": 88, "type": "followup", "kind": "answerable", "question": "那它为什么能监听到数组下标和新增属性的变化？", "top_score": 0.9986}
+{"id": 76, "type": "followup", "kind": "answerable", "question": "那第三次握手的确认号是多少，双方之后进入什么状态？", "top_score": 0.9995}
+{"id": 75, "type": "followup", "kind": "answerable", "question": "那在读已提交和可重复读下，它分别是多久生成一次？", "top_score": 0.9356}
+{"id": 77, "type": "followup", "kind": "answerable", "question": "那大量连接停在这个状态会有什么问题，怎么缓解？", "top_score": 0.9993}
+{"id": 294, "type": "multihop", "kind": "answerable", "question": "进程和线程分别是什么样的分配和调度单位？时间片用完时调度器如何触发进程切换？", "top_score": 0.9876}
+{"id": 302, "type": "multihop", "kind": "answerable", "question": "Transformer 的自注意力相比普通神经网络的全连接层有什么不同？神经网络训练时反向传播又如何更新权重？", "top_score": 0.919}
+{"id": 70, "type": "paraphrase", "kind": "answerable", "question": "父元素里的浮动子元素导致父元素高度塌陷，可以用什么机制解决？", "top_score": 0.8334}
+{"id": 73, "type": "paraphrase", "kind": "answerable", "question": "大模型回答私有资料问题时容易胡编，怎么让它先查资料再回答并标出出处？", "top_score": 0.983}
+{"id": 54, "type": "paraphrase", "kind": "answerable", "question": "同一个事务里前后两次读同一行数据结果不一样，这是哪种并发问题？哪个隔离级别能解决？", "top_score": 0.9991}
+{"id": 71, "type": "paraphrase", "kind": "answerable", "question": "为什么 Promise 的 then 回调会排在 setTimeout 的回调前面执行？", "top_score": 0.6919}
+{"id": 149, "type": "section", "kind": "answerable", "question": "请概括「最小生成树与最短路径」这一节的核心要点。", "top_score": 0.9835}
+{"id": 238, "type": "section", "kind": "answerable", "question": "请概括「路由与权限控制」这一节的核心要点。", "top_score": 0.3316}
+{"id": 206, "type": "section", "kind": "answerable", "question": "请概括「页面置换算法」这一节的核心要点。", "top_score": 0.5854}
+{"id": 155, "type": "section", "kind": "answerable", "question": "请概括「冒泡、插入与选择」这一节的核心要点。", "top_score": 0.9029}
+{"id": 213, "type": "section", "kind": "answerable", "question": "请概括「临界区与同步机制」这一节的核心要点。", "top_score": 0.9624}
+{"id": 170, "type": "section", "kind": "answerable", "question": "请概括「线程私有区域」这一节的核心要点。", "top_score": 0.4842}
+{"id": 100, "type": "section", "kind": "answerable", "question": "请概括「参数与工具调用」这一节的核心要点。", "top_score": 0.6568}
+{"id": 139, "type": "section", "kind": "answerable", "question": "请概括「第一、第二、第三范式」这一节的核心要点。", "top_score": 0.9287}
+{"id": 207, "type": "section", "kind": "answerable", "question": "请概括「进程与线程」这一节的核心要点。", "top_score": 0.9655}
+{"id": 186, "type": "section", "kind": "answerable", "question": "请概括「子网掩码与 CIDR」这一节的核心要点。", "top_score": 0.9558}
+{"id": 237, "type": "section", "kind": "answerable", "question": "请概括「组件通信方式」这一节的核心要点。", "top_score": 0.2581}
+{"id": 138, "type": "section", "kind": "answerable", "question": "请概括「函数依赖」这一节的核心要点。", "top_score": 0.8127}
+{"id": 154, "type": "section", "kind": "answerable", "question": "请概括「队列与循环队列」这一节的核心要点。", "top_score": 0.7632}
+{"id": 185, "type": "section", "kind": "answerable", "question": "请概括「分类地址与私有地址」这一节的核心要点。", "top_score": 0.9524}
+{"id": 125, "type": "section", "kind": "answerable", "question": "请概括「浮点数表示」这一节的核心要点。", "top_score": 0.6568}
+{"id": 122, "type": "section", "kind": "answerable", "question": "请概括「流水线及其冒险」这一节的核心要点。", "top_score": 0.9109}
+{"id": 196, "type": "section", "kind": "answerable", "question": "请概括「拥塞控制」这一节的核心要点。", "top_score": 0.3977}
+{"id": 111, "type": "section", "kind": "answerable", "question": "请概括「自注意力机制」这一节的核心要点。", "top_score": 0.4637}
+{"id": 144, "type": "section", "kind": "answerable", "question": "请概括「ACID 特性」这一节的核心要点。", "top_score": 0.3303}
+{"id": 234, "type": "section", "kind": "answerable", "question": "请概括「作用域与闭包」这一节的核心要点。", "top_score": 0.4038}
+{"id": 143, "type": "section", "kind": "answerable", "question": "请概括「子查询与窗口函数」这一节的核心要点。", "top_score": 0.8272}
+{"id": 176, "type": "section", "kind": "answerable", "question": "请概括「Spring Boot 自动配置」这一节的核心要点。", "top_score": 0.997}
+{"id": 132, "type": "section", "kind": "answerable", "question": "请概括「redo log 与 undo log」这一节的核心要点。", "top_score": 0.8525}
+{"id": 202, "type": "section", "kind": "answerable", "question": "请概括「IO 模型」这一节的核心要点。", "top_score": 0.3397}
+{"id": 104, "type": "section", "kind": "answerable", "question": "请概括「常见模型」这一节的核心要点。", "top_score": 0.5955}
+{"id": 192, "type": "section", "kind": "answerable", "question": "请概括「四次挥手」这一节的核心要点。", "top_score": 0.7993}
+{"id": 157, "type": "section", "kind": "answerable", "question": "请概括「非比较排序与选择」这一节的核心要点。", "top_score": 0.778}
+{"id": 167, "type": "section", "kind": "answerable", "question": "请概括「如何判断对象可回收」这一节的核心要点。", "top_score": 0.8353}
+{"id": 114, "type": "section", "kind": "answerable", "question": "请概括「8086 寄存器与存储器分段」这一节的核心要点。", "top_score": 0.9945}
+{"id": 25, "type": "standard", "kind": "answerable", "question": "FIFO 页面置换为什么会出现 Belady 异常？", "top_score": 0.9987}
+{"id": 6, "type": "standard", "kind": "answerable", "question": "ER 图中多对多联系转关系模式要怎么处理？", "top_score": 0.9935}
+{"id": 36, "type": "standard", "kind": "answerable", "question": "闭包是什么，为什么它能让变量留在内存里？", "top_score": 0.863}
+{"id": 19, "type": "standard", "kind": "answerable", "question": "一个 /26 的 CIDR 地址块有多少个可用主机地址？子网掩码是多少？", "top_score": 0.9862}
+{"id": 41, "type": "standard", "kind": "answerable", "question": "Scrum 有哪些角色和会议？", "top_score": 0.9861}
+{"id": 40, "type": "standard", "kind": "answerable", "question": "Pinia 和 provide/inject 各自适合什么场景？", "top_score": 0.9099}
+{"id": 24, "type": "standard", "kind": "answerable", "question": "银行家算法是怎么判断系统处于安全状态的？", "top_score": 0.9704}
+{"id": 37, "type": "standard", "kind": "answerable", "question": "事件循环里宏任务和微任务的执行顺序是怎样的？", "top_score": 0.9987}
+{"id": 13, "type": "standard", "kind": "answerable", "question": "TCP 为什么是三次握手而不是两次？", "top_score": 0.9998}
+{"id": 5, "type": "standard", "kind": "answerable", "question": "binlog 和 redo log 为什么要两阶段提交？", "top_score": 0.9983}
+{"id": 303, "type": "unanswerable", "kind": "unanswerable", "question": "Kubernetes 的 Pod 调度流程包含哪些阶段？", "top_score": 0.426}
+{"id": 304, "type": "unanswerable", "kind": "unanswerable", "question": "React Hooks 的 useEffect 依赖数组如何决定重新执行？", "top_score": 0.1002}
+{"id": 305, "type": "unanswerable", "kind": "unanswerable", "question": "Redis 的 RDB 和 AOF 持久化有什么区别？", "top_score": 0.0099}
+{"id": 306, "type": "unanswerable", "kind": "unanswerable", "question": "Kafka 如何保证同一分区内消息有序？", "top_score": 0.0102}
+{"id": 307, "type": "unanswerable", "kind": "unanswerable", "question": "Docker 镜像分层和联合文件系统的工作原理是什么？", "top_score": 0.1289}
+{"id": 308, "type": "unanswerable", "kind": "unanswerable", "question": "MySQL 分库分表后如何做跨分片分页查询？", "top_score": 0.649}
+{"id": 309, "type": "unanswerable", "kind": "unanswerable", "question": "Prometheus 的四种指标类型分别是什么？", "top_score": 0.0854}
+{"id": 310, "type": "unanswerable", "kind": "unanswerable", "question": "OAuth 2.0 授权码模式的完整流程是什么？", "top_score": 0.0708}
+{"id": 311, "type": "unanswerable", "kind": "unanswerable", "question": "JWT 的 HS256 和 RS256 签名算法有什么区别？", "top_score": 0.0162}
+{"id": 312, "type": "unanswerable", "kind": "unanswerable", "question": "Python 的 GIL 是什么，为什么会影响多线程 CPU 密集型任务？", "top_score": 0.0157}
+{"id": 313, "type": "unanswerable", "kind": "unanswerable", "question": "Go 的 GMP 调度模型是如何工作的？", "top_score": 0.4221}
+{"id": 314, "type": "unanswerable", "kind": "unanswerable", "question": "Java ClassLoader 的双亲委派机制是什么？", "top_score": 0.0257}
+{"id": 315, "type": "unanswerable", "kind": "unanswerable", "question": "Istio 服务网格的 Sidecar 注入原理是什么？", "top_score": 0.0008}
+{"id": 316, "type": "unanswerable", "kind": "unanswerable", "question": "MyBatis 的一级缓存和二级缓存有什么区别？", "top_score": 0.5695}
+{"id": 317, "type": "unanswerable", "kind": "unanswerable", "question": "Maven 如何解决依赖冲突？", "top_score": 0.0019}
+{"id": 318, "type": "unanswerable", "kind": "unanswerable", "question": "Terraform 的 state 文件如何管理基础设施变更？", "top_score": 0.0011}
+{"id": 319, "type": "unanswerable", "kind": "unanswerable", "question": "Raft 共识算法的选主流程是什么？", "top_score": 0.3521}
+{"id": 320, "type": "unanswerable", "kind": "unanswerable", "question": "Paxos 算法是如何达成共识的？", "top_score": 0.0189}
+{"id": 321, "type": "unanswerable", "kind": "unanswerable", "question": "RPC 框架如何实现服务注册与发现？", "top_score": 0.022}
+{"id": 322, "type": "unanswerable", "kind": "unanswerable", "question": "消息队列如何保证消息不丢失？", "top_score": 0.3246}
+{"id": 323, "type": "unanswerable", "kind": "unanswerable", "question": "分布式事务 TCC 的三个阶段分别做什么？", "top_score": 0.2155}
+{"id": 324, "type": "unanswerable", "kind": "unanswerable", "question": "微服务中的熔断、降级和限流有什么区别？", "top_score": 0.012}
+{"id": 325, "type": "unanswerable", "kind": "unanswerable", "question": "Elasticsearch 倒排索引的底层结构是什么？", "top_score": 0.4382}
+{"id": 326, "type": "unanswerable", "kind": "unanswerable", "question": "ClickHouse 的 MergeTree 存储引擎原理是什么？", "top_score": 0.0021}
+{"id": 327, "type": "unanswerable", "kind": "unanswerable", "question": "HBase 的 RowKey 设计如何避免热点问题？", "top_score": 0.0023}
+{"id": 328, "type": "unanswerable", "kind": "unanswerable", "question": "Flink 的 Checkpoint 和 Savepoint 机制有什么区别？", "top_score": 0.0825}
+{"id": 329, "type": "unanswerable", "kind": "unanswerable", "question": "Spark 的 RDD 宽依赖和窄依赖有什么区别？", "top_score": 0.0053}
+{"id": 330, "type": "unanswerable", "kind": "unanswerable", "question": "Hadoop MapReduce 的 Shuffle 过程包含哪些步骤？", "top_score": 0.029}
+{"id": 331, "type": "unanswerable", "kind": "unanswerable", "question": "Hive 的内部表和外部表有什么区别？", "top_score": 0.0247}
+{"id": 332, "type": "unanswerable", "kind": "unanswerable", "question": "微信小程序的页面生命周期有哪些函数？", "top_score": 0.5746}
+{"id": 333, "type": "unanswerable", "kind": "unanswerable", "question": "Flutter 的 Widget、Element 和 RenderObject 是什么关系？", "top_score": 0.0022}
+{"id": 334, "type": "unanswerable", "kind": "unanswerable", "question": "Android 的 Handler 消息机制是如何工作的？", "top_score": 0.3961}
+{"id": 335, "type": "unanswerable", "kind": "unanswerable", "question": "Swift 的 ARC 如何解决循环引用？", "top_score": 0.0585}
+{"id": 336, "type": "unanswerable", "kind": "unanswerable", "question": "C++ 的虚函数表内存布局是怎样的？", "top_score": 0.0406}
+{"id": 337, "type": "unanswerable", "kind": "unanswerable", "question": "C++ 智能指针 shared_ptr 的循环引用怎么解决？", "top_score": 0.3525}
+{"id": 338, "type": "unanswerable", "kind": "unanswerable", "question": "编译原理中 LL(1) 分析表的构造步骤是什么？", "top_score": 0.1727}
+{"id": 339, "type": "unanswerable", "kind": "unanswerable", "question": "LVS 的 NAT、DR 和 TUN 三种模式有什么区别？", "top_score": 0.0751}
+{"id": 340, "type": "unanswerable", "kind": "unanswerable", "question": "ZooKeeper 的 ZAB 协议如何选举 Leader？", "top_score": 0.0}
+{"id": 341, "type": "unanswerable", "kind": "unanswerable", "question": "gRPC 的四种服务调用方式分别是什么？", "top_score": 0.7809}
+{"id": 342, "type": "unanswerable", "kind": "unanswerable", "question": "TLS 1.3 的 0-RTT 会话恢复有什么安全风险？", "top_score": 0.0842}

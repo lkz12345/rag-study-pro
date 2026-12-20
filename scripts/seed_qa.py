@@ -1,4 +1,5 @@
-"""生成进阶版评测集 data/eval/qa.jsonl = v1 的 74 条单轮题 + 24 条多轮追问（带 history）。
+"""生成核心评测集 data/eval/qa_core.jsonl = v1 的 74 条单轮题 + 24 条多轮追问（带 history）；
+再由 scripts/expand_qa.py 扩展为 data/eval/qa.jsonl（342 条）。
 
 用法：python scripts/seed_qa.py
 """
@@ -7,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data/eval/qa_v1.jsonl"
-OUT = ROOT / "data/eval/qa.jsonl"
+OUT = ROOT / "data/eval/qa_core.jsonl"
 
 FOLLOWUPS = [
     {
