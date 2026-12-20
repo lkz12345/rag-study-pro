@@ -25,6 +25,14 @@ REFUSE_RE = re.compile(r"无法回答|资料不足|未提供|没有提到|没有
 CITE_RE = re.compile(r"\[(\d+)\]")
 
 
+def is_full_refusal(answer: str) -> bool:
+    """区分整段拒答与“先答一半再说资料不足”的部分拒答。"""
+    a = answer.strip()
+    if a.startswith(("根据现有资料无法回答", "资料中没有", "现有资料无法回答")):
+        return True
+    return len(a) <= 25 and bool(REFUSE_RE.search(a))
+
+
 def bigrams(text: str) -> set[str]:
     text = text.lower()
     out = set(re.findall(r"[a-z0-9_+#.]+", text))
@@ -96,6 +104,7 @@ def evaluate_one(pipe: RAGPipeline, item: dict, judge: bool = False) -> dict:
     answer = "".join(answer_parts).strip()
     sources = sources or []
     refused = bool(REFUSE_RE.search(answer))
+    full_refusal = is_full_refusal(answer)
     citations = [int(x) for x in CITE_RE.findall(answer)]
     valid = [n for n in citations if 1 <= n <= len(sources)]
 
@@ -120,7 +129,9 @@ def evaluate_one(pipe: RAGPipeline, item: dict, judge: bool = False) -> dict:
         "id": item["id"], "type": item["type"], "question": item["question"],
         "should_refuse": bool(item.get("should_refuse")),
         "refused": refused,
-        "refusal_correct": (refused == bool(item.get("should_refuse"))) if ("should_refuse" in item) else None,
+        "full_refusal": full_refusal,
+        "partial_caveat": refused and not full_refusal,
+        "refusal_correct": (full_refusal == bool(item.get("should_refuse"))) if ("should_refuse" in item) else None,
         "answer_chars": len(answer),
         "estimated_tokens": max(1, round(len(answer) / 1.5)),
         "citation_count": len(citations),
@@ -161,6 +172,8 @@ def summarize(rows: list[dict], note: str = "") -> str:
         by_type[r["type"]].append(r)
     order = ["standard", "paraphrase", "followup", "section", "docsum", "multihop", "unanswerable"]
     types = [t for t in order if t in by_type] + [t for t in by_type if t not in order]
+    has_judge = any(r.get("judge_faithfulness") is not None for r in rows)
+    judge_head = " | LLM忠实度 | LLM引用 | LLM正确性" if has_judge else ""
     lines = [
         "# 答案级评测报告（自动生成）", "",
         f"- 样本总数：{len(rows)}（offline_mode={all(r['offline_mode'] for r in rows)}）",
@@ -168,8 +181,8 @@ def summarize(rows: list[dict], note: str = "") -> str:
         "- 指标说明：refusal_correct 为是否按 should_refuse 预期拒答/作答；citation_valid_rate 为 [编号] 落在实际来源范围内的比例；"
         "grounded_support 为引用句与对应来源片段的字符二元组重合度（代理指标，不是 NLI 忠实度）；"
         "reference_recall 为参考答案内容被回答覆盖的二元组比例（仅适合抽取式回答）；ttft_ms 为从提交问题到首个 token 的时间。", "",
-        "| 子集 | n | 拒答率 | 拒答正确率 | 引用有效率 | 引用句支撑 | 来源召回 | TTFT(ms) | 生成(ms) | 总耗时(ms) | 估算tokens |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        f"| 子集 | n | 完全拒答率 | 拒答正确率 | 引用有效率 | 引用句支撑 | 来源召回 | TTFT(ms) | 生成(ms) | 总耗时(ms) | 估算tokens{judge_head} |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|" + "---:|---:|---:|" * (1 if has_judge else 0),
     ]
     for t in types + ["all"]:
         rs = rows if t == "all" else by_type[t]
@@ -177,26 +190,37 @@ def summarize(rows: list[dict], note: str = "") -> str:
             continue
         refusal_acc = avg([1.0 if r["refusal_correct"] else 0.0 for r in rs if r["refusal_correct"] is not None])
         cited = [r for r in rs if not r["refused"]]
+        judge_tail = ""
+        if has_judge:
+            judge_tail = (f" {avg([r.get('judge_faithfulness') for r in rs])} | {avg([r.get('judge_citation') for r in rs])} | "
+                          f"{avg([r.get('judge_correctness') for r in rs])} |")
         lines.append(
-            f"| {t} | {len(rs)} | {pct(avg([1.0 if r['refused'] else 0.0 for r in rs]))} | {pct(refusal_acc)} | "
+            f"| {t} | {len(rs)} | {pct(avg([1.0 if r.get('full_refusal', r['refused']) else 0.0 for r in rs]))} | {pct(refusal_acc)} | "
             f"{pct(avg([r['citation_valid_rate'] for r in cited]))} | {pct(avg([r['grounded_support'] for r in cited]))} | "
             f"{pct(avg([r['source_hit'] for r in rs]))} | {avg([r['ttft_ms'] for r in rs])} | "
-            f"{avg([r['generate_ms'] for r in rs])} | {avg([r['total_ms'] for r in rs])} | {avg([r['estimated_tokens'] for r in rs])} |"
+            f"{avg([r['generate_ms'] for r in rs])} | {avg([r['total_ms'] for r in rs])} | {avg([r['estimated_tokens'] for r in rs])} |{judge_tail}"
         )
     ans = [r for r in rows if not r["should_refuse"]]
     unans = [r for r in rows if r["should_refuse"]]
     lines += ["", "## 关键结论", ""]
     if ans:
-        lines.append(f"- 有答案题 {len(ans)} 条：误拒答率 {pct(1 - avg([0.0 if r['refused'] else 1.0 for r in ans]))}，"
-                     f"引用有效率 {pct(avg([r['citation_valid_rate'] for r in ans]))}，"
+        full_false = avg([1.0 if r.get('full_refusal', r['refused']) else 0.0 for r in ans]) or 0.0
+        partial = sum(1 for r in ans if r.get('partial_caveat'))
+        lines.append(f"- 有答案题 {len(ans)} 条：完全误拒答率 {pct(full_false)}（另有 {partial} 条先回答一部分再声明资料不足），"
+                     f"引用有效率 {pct(avg([r['citation_valid_rate'] for r in ans if not r['refused']]))}，"
                      f"来源命中 {pct(avg([r['source_hit'] for r in ans]))}。")
     if unans:
-        lines.append(f"- 无答案题 {len(unans)} 条：拒答率 {pct(avg([1.0 if r['refused'] else 0.0 for r in unans]))}，"
-                     f"其中经阈值直接拒答 {sum(1 for r in unans if r['abstain'])} 条。")
+        lines.append(f"- 无答案题 {len(unans)} 条：完全拒答率 {pct(avg([1.0 if r.get('full_refusal', r['refused']) else 0.0 for r in unans]))}，"
+                     f"其中经阈值直接拒答 {sum(1 for r in unans if r['abstain'])} 条、由 LLM 根据提示词主动拒答 {sum(1 for r in unans if not r['abstain'])} 条。")
     if all(r["offline_mode"] for r in rows):
         lines.append("- **当前未配置 LLM_API_KEY，以上为离线抽取式生成结果，不代表真实大模型生成质量；配置 Key 后重跑同一脚本即可得到真实模型指标。**")
     else:
         lines.append("- 当前已配置 LLM_API_KEY，生成走真实 LLM 流式接口；token 仍为字符估算值，若需精确 usage 需在接口层记录返回的 usage 字段。")
+        if has_judge and ans:
+            clean = [r for r in ans if not r.get("full_refusal", r["refused"])]
+            lines.append(f"- LLM 评委（DeepSeek，1~5 分）在 {len(clean)} 条未完全拒答的有答案题上：忠实度 {avg([r.get('judge_faithfulness') for r in clean])}、"
+                         f"引用准确性 {avg([r.get('judge_citation') for r in clean])}、正确性 {avg([r.get('judge_correctness') for r in clean])}；"
+                         "但评委存在宽大倾向（例如把如实说‘资料没有该节’的拒答判成正确性 5 分），只能当参考，不能替代人工抽检。")
     lines += ["", "## 失败样例（最多 8 条）", ""]
     bad = [r for r in rows if (r["should_refuse"] and not r["refused"]) or (not r["should_refuse"] and (r["refused"] or r["citation_valid_rate"] < 1 or (r["source_hit"] is not None and r["source_hit"] < 1)))]
     for r in bad[:8]:

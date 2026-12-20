@@ -222,11 +222,17 @@ def test_pipeline_retrieve_followup_and_cache():
 
 
 @pytest.mark.skipif(not HAS_INDEX, reason="先运行 python -m ragpro.cli ingest 建立索引")
-def test_server_sse_chat_followup_and_feedback(tmp_path):
+def test_server_sse_chat_followup_and_feedback(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
     import server
-    from ragpro import config
+    from ragpro import config, pipeline as pl
+
+    # SSE 接口测试不依赖真实 LLM Key，固定走离线抽取式，避免误调用付费接口
+    monkeypatch.setattr(
+        pl, "stream_answer",
+        lambda question, contexts, standalone=None: pl.stream_extractive(standalone or question, contexts),
+    )
 
     monkeypatch_path = tmp_path / "feedback.jsonl"
     old_path = config.FEEDBACK_PATH
