@@ -1,6 +1,9 @@
 """进阶版 RAG 管线：改写 -> 多查询扩展 -> 混合召回 -> 重排 -> MMR -> 父块扩展 -> 上下文压缩。"""
 import copy
 import time
+from collections import defaultdict
+
+from .heading import exact_section_matches
 
 from .cache import LRUCache, make_cache_key
 from .compressor import build_contexts
@@ -28,6 +31,10 @@ class RAGPipeline:
         terms = {x.section.strip().lower() for x in self.index.parents}
         terms |= {x.title.strip().lower() for x in self.index.parents}
         self._heading_terms = sorted((t for t in terms if len(t) >= 2), key=len, reverse=True)
+        # 小节标题精确命中时的检索注入：课程笔记里「请概括「XX」这一节」必须能召回对应小节
+        self._parent_first_child: dict[str, int] = {}
+        for ci, ch in enumerate(self.index.children):
+            self._parent_first_child.setdefault(ch.parent_id, ci)
 
     @staticmethod
     def ingest(raw_dir=None, index_dir=None, incremental: bool = True) -> dict:
@@ -65,6 +72,9 @@ class RAGPipeline:
         standalone = resolve_followup(q, history) if use_rewrite else q
         rewrite_ms = (time.perf_counter() - t0) * 1000
         variants = expand_queries(standalone) if (use_multi_query and mode == "hybrid") else [("original", standalone)]
+
+        # 精确小节标题命中：按标题从长到短匹配，避免短标题被长标题包含时重复注入
+        matched_sections, matched_parents = exact_section_matches(standalone, self.index.parents)
 
         key = make_cache_key(
             {
@@ -108,6 +118,7 @@ class RAGPipeline:
             "candidates": 0,
             "rerank_candidates": 0,
             "cache_hit": False,
+            "heading_boost_sections": matched_sections,
         }
 
         if allowed is not None and len(allowed) == 0:
@@ -168,6 +179,23 @@ class RAGPipeline:
             selected_scores = [(i, score_lookup.get(i, 0.0)) for i in chosen]
         else:
             selected_scores = ranked[:top_n]
+
+        # 精确小节标题命中的父块强制进入上下文（依旧遵守 subject/allowed 过滤与 top_n 上限）
+        allowed_set = set(allowed) if allowed is not None else None
+        boosted_idx: list[int] = []
+        for pid in matched_parents:
+            ci = self._parent_first_child.get(pid)
+            if ci is None:
+                continue
+            if allowed_set is not None and ci not in allowed_set:
+                continue
+            if ci not in boosted_idx:
+                boosted_idx.append(ci)
+        if boosted_idx:
+            score_lookup = dict(ranked)
+            already = {i for i, _ in selected_scores}
+            boosted = [(ci, score_lookup.get(ci, 1.0)) for ci in boosted_idx if ci not in already]
+            selected_scores = (boosted + selected_scores)[: max(top_n, len(boosted))]
 
         t0 = time.perf_counter()
         contexts, comp_stats = build_contexts(

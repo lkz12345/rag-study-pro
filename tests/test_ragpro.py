@@ -343,3 +343,26 @@ def test_low_confidence_abstain_skips_generation(tmp_path, monkeypatch):
     p2 = pl.RAGPipeline(index_dir=tmp_path / "idx")
     _, st2 = p2.retrieve("流量控制字段由谁通告？", **kw)
     assert st2["abstain"] is False
+
+
+def test_exact_section_heading_injection(tmp_path, monkeypatch):
+    """标题字面命中时，即使 reranker 把该小节打低分，也要强制放进上下文。"""
+    from ragpro import pipeline as pl
+
+    idx = _mini_index()
+    idx.save(tmp_path / "idx")
+    monkeypatch.setattr(pl, "ABSTAIN_MIN_SCORE", 0.0)
+
+    def fake_rerank(q, cands, children):
+        out = [(i, 0.9 if children[i].parent_id == "p2" else 0.1) for i in cands]
+        return sorted(out, key=lambda x: (-x[1], x[0]))
+
+    monkeypatch.setattr(pl, "rerank_all", fake_rerank)
+    p = pl.RAGPipeline(index_dir=tmp_path / "idx")
+    kw = dict(mode="bm25", use_rewrite=False, use_multi_query=False, use_rerank=True, use_mmr=False, top_n=1)
+    ctx, st = p.retrieve("请概括「B+ 树」这一节的核心要点。", **kw)
+    assert "b+ 树" in [s.lower() for s in st["heading_boost_sections"]]
+    assert ctx and ctx[0]["section"] == "B+ 树"
+    # subject 过滤仍生效：过滤到 net 时不能混入 db 的小节
+    ctx_net, st_net = p.retrieve("请概括「B+ 树」这一节的核心要点。", subject="net", **kw)
+    assert all(c["subject"] == "net" for c in ctx_net)

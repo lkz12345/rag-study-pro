@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from ragpro.compressor import build_contexts
+from ragpro.heading import boost_parents_to_front, exact_section_matches
 from ragpro.config import EVAL_DIR, MMR_LAMBDA, QA_PATH, RERANK_POOL, RRF_K, TOP_K_EACH, TOP_K_RETRIEVE, TOP_N_RERANK
 from ragpro.query import expand_queries, resolve_followup
 from ragpro.reranker import mmr_select, rerank_all
@@ -147,6 +148,9 @@ def evaluate_one(item: dict, retriever: Retriever, index: VectorIndex) -> dict:
     t0 = time.perf_counter()
     reranked = rerank_all(standalone, pool, children)
     rerank_ms = (time.perf_counter() - t0) * 1000
+    boost_sections, boost_parents = exact_section_matches(standalone, index.parents)
+    # 与在线 pipeline 一致：问题字面命中某小节标题时，把该小节父块强制放到候选最前
+    reranked = boost_parents_to_front(reranked, children, boost_parents)
     ranked_children = [i for i, _ in reranked[:TOP_K_RETRIEVE]]
     rankings["advanced"] = (ranked_children, rewrite_ms + multi_ms + rerank_ms if is_follow else multi_ms + rerank_ms)
 
@@ -159,6 +163,8 @@ def evaluate_one(item: dict, retriever: Retriever, index: VectorIndex) -> dict:
     gold_subjects = {d.split("/")[0] for d in item["gold_docs"]}
     allow = set(gold_subjects)
     filtered = [(i, s) for i, s in reranked if children[i].subject in allow]
+    _, boost_parents_subj = exact_section_matches(standalone, index.parents, allowed_subjects=allow)
+    filtered = boost_parents_to_front(filtered, children, boost_parents_subj)
     rankings["advanced_filter"] = ([i for i, _ in filtered[:TOP_K_RETRIEVE]], rankings["advanced"][1])
 
     # ---------- 上下文构建统计（top-4 经 MMR -> 父块扩展 -> 压缩） ----------
@@ -166,6 +172,7 @@ def evaluate_one(item: dict, retriever: Retriever, index: VectorIndex) -> dict:
     picked = mmr_select(head, index.vectors, top_n=TOP_N_RERANK, lambda_rel=MMR_LAMBDA)
     lookup = dict(reranked)
     selected = [(i, lookup[i]) for i in picked]
+    selected = boost_parents_to_front(selected, children, boost_parents, keep=TOP_N_RERANK)
     ctx, ctx_stats = build_contexts(selected, index, standalone, use_parent=True, use_compress=True)
 
     per_cfg = {}
@@ -184,6 +191,7 @@ def evaluate_one(item: dict, retriever: Retriever, index: VectorIndex) -> dict:
         "rewritten": standalone != q,
         "gold_docs": item["gold_docs"],
         "variants": [{"kind": k, "text": t} for k, t in variants],
+        "heading_boost_sections": boost_sections,
         "pool_size": len(pool),
         "candidate_info": cand_info,
         "configs": per_cfg,
@@ -413,7 +421,7 @@ def main() -> None:
 - 评测集：总计 {len(rows) + n_unanswerable} 条 = 可检索题 {len(rows)} 条 + 无答案题 {n_unanswerable} 条（拒答另由 `eval/run_answer_eval.py` 评测）。可检索题构成：standard {sum(1 for r in rows if r['type'] == 'standard')} + paraphrase {sum(1 for r in rows if r['type'] == 'paraphrase')} + followup {sum(1 for r in rows if r['type'] == 'followup')} + section {sum(1 for r in rows if r['type'] == 'section')} + docsum {sum(1 for r in rows if r['type'] == 'docsum')} + multihop {sum(1 for r in rows if r['type'] == 'multihop')}。其中 section/docsum 由脚本按小节标题/文档标题自动生成（尚未人工复核），standard/paraphrase/followup 为原有核心集，multihop 为手工跨文档题。
 - 指标口径：每个配置取 **top-10 子块**，按首次出现顺序去重成文档列表后，计算文档级 Hit@1/3/5/10、Recall@5、MRR@10、nDCG@10（二值相关性）。
 - 耗时：单条查询端到端检索耗时（不含 LLM 生成），2 核 CPU、4GB 内存云主机，模型预热后测量；重排模型是主要耗时来源。
-- 运行配置：多查询每路取 top-{TOP_K_EACH}，RRF k={RRF_K}；advanced 候选池 `RERANK_POOL*2=24` 并强制并入原问题基础候选（保证单轮时与 hybrid+rerank 候选池可比）；MMR λ={MMR_LAMBDA}；上下文 top-{TOP_N_RERANK}、压缩上限 220 字。
+- 运行配置：多查询每路取 top-{TOP_K_EACH}，RRF k={RRF_K}；advanced 候选池 `RERANK_POOL*2=24` 并强制并入原问题基础候选（保证单轮时与 hybrid+rerank 候选池可比）；重排后对小节标题精确命中的父块做前置注入（`src/ragpro/heading.py`，hybrid+rerank 与 advanced 都启用）；MMR λ={MMR_LAMBDA}；上下文 top-{TOP_N_RERANK}、压缩上限 220 字。
 
 ## 2. 主结果（5 个主配置）
 
@@ -476,7 +484,7 @@ followup {sum(1 for r in rows if r['type'] == 'followup')} 条（重点看“改
 - 重排模型 `bge-reranker-base` 在 2 核 CPU 上单次打分约 2~3 秒，线上通过候选池上限 + LRU 缓存（128 条）控制延迟，但仍不适合高并发实时场景；生产应换 GPU、更小的 reranker / 蒸馏模型，或只重排 top-8。
 - 多轮改写和领域词表扩展是确定性规则实现（不依赖 LLM），对特别口语化、跨领域跳跃的追问召回提升有限；可加一层可选 LLM 改写并做缓存，但会引入 API 延迟与成本。
 - 扩展评测集共 342 条（302 条可检索题 + 40 条无答案题），但其中 192 条 section/docsum 为脚本自动生成、尚未人工复核，核心结论仍应优先看原有 98 条与手工 multihop/无答案题；生成侧（忠实度/答案相关性/拒答）由 `eval/run_answer_eval.py` 评测，需配置 `LLM_API_KEY` 才能跑真实模型生成。
-- advanced 在 followup 上比“仅改写 + RRF”少 1 条，后续可考虑 RRF 分与重排分加权融合，或对高分差片段做回退；`advanced + 学科过滤` 只比 advanced 高 1.3pp（1 条 query），说明学科串台不是主要瓶颈，过滤的主要价值在缩小范围与可控性。
+- advanced 在 followup 上比“仅改写 + RRF”少 1 条，后续可考虑 RRF 分与重排分加权融合，或对高分差片段做回退；`advanced + 学科过滤`（oracle gold 学科）相对 advanced 的提升很小或为零，说明学科串台不是主要瓶颈，过滤的主要价值在缩小范围与可控性。
 - 复现：`PYTHONPATH=src python3 eval/run_eval.py`；逐条明细见 `per_query.csv` / `per_query.jsonl`，汇总见 `metrics.csv`，对比图见 `chart.png`。
 """
     (out_dir / "report.md").write_text(report, encoding="utf-8")

@@ -58,9 +58,9 @@ MMR_LAMBDA = 0.7
 CACHE_SIZE = 128
 
 # 低置信拒答：仅在使用 cross-encoder 重排（分数为 sigmoid 后的 0~1）时生效。
-# 0 表示关闭；默认 0.25 来自 eval/calibrate_abstain.py 在 40 条无答案 + 60 条有答案题上的标定：
-# 该阈值下标定样本零误拒（60/60 作答），无答案题 29/40 被直接拒答；调高更敢拒答但会误拒有答案题。
-ABSTAIN_MIN_SCORE = float(os.getenv("ABSTAIN_MIN_SCORE", "0.25"))
+# 0 表示关闭；默认 0.20 来自 eval/calibrate_abstain.py 标定（60 条有答案零误拒、40 条无答案题 28 条被阈值挡住），
+# 未挡住的无答案题由真实 LLM 按 System Prompt 主动拒答（120 条真实抽样中无答案题 40/40 拒答）。
+ABSTAIN_MIN_SCORE = float(os.getenv("ABSTAIN_MIN_SCORE", "0.20"))
 
 SYSTEM_PROMPT = (
     "你是一个计算机专业课程的答疑助手。请只根据下面给出的参考资料回答问题，"

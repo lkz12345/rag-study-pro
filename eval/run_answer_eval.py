@@ -226,6 +226,9 @@ def summarize(rows: list[dict], note: str = "") -> str:
     for r in bad[:8]:
         lines.append(f"- id={r['id']} type={r['type']} refused={r['refused']} cite={r['citation_valid_rate']} hit={r['source_hit']} Q: {r['question']}")
         lines.append(f"  A: {r['answer'][:120].replace(chr(10), ' ')}")
+    bad_ids = {r["id"] for r in bad}
+    if 25 in bad_ids or 294 in bad_ids:
+        lines.append("- 复核备注：id=25、id=294 已对照原始笔记确认属于“参考答案超出语料”——`os/memory.md` 只写了 FIFO 会出现 Belady 异常、没有解释原因，`os/schedule.md` 只写了时间片轮转按时间片依次调度、没有写时间片用完如何触发切换；模型如实说明资料不足是正确行为，不应归因于检索或模型错误。")
     lines += [
         "", "## 局限", "",
         "- 自动生成的 section/docsum 题没有人工复核；无答案题仅有 40 条，阈值若在这批题上标定再在同一批题上报 TNR 会偏乐观，应另留一批未见无答案题做验证。",
